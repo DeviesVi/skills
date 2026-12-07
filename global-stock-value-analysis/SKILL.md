@@ -43,6 +43,8 @@ Retrieve independent facts together when tools permit, reconcile material confli
 
 ## Investment Judgment
 
+For valuations and screens, choose the method for each company from its operating and financial evidence. Make this judgment internally without asking the user to select a category. For durable operations, use the existing quality-business framework. When realizable assets could materially support the share price, estimate proceeds to common shareholders. When evidence indicates structural decline and a finite economic life, estimate how much of today's market cap the remaining operating cash can cover. Use the [shareholder recovery methods](references/shareholder-recovery.md) for either calculation. A low multiple or one weak year alone is insufficient to infer structural decline. If both calculations matter, judge each separately and use the relevant measures in place of generic growth scores or inapplicable earnings multiples. Honor the scope of focused requests.
+
 For a company investment view, connect the relevant Buffett/Munger/Duan gates to evidence: circle of competence, durable business economics and moat, management integrity and culture, owner earnings or cash generation, inversion risk, and right price with margin of safety. These are analytical lenses, not quotations or endorsements by those investors. Mark a business as "too hard" when the evidence cannot support an informed valuation.
 
 Choose valuation methods that fit the business and data. Use normalized earnings for cyclical or one-off-heavy results; distinguish reported figures, management adjustments, and analyst estimates. When P/E is meaningful, use a defensible 5-, 10-, or 20-year percentile horizon and explain the choice. Show the earnings basis and any material one-off adjustments. If comparable history is unavailable, say so and use another supported valuation anchor. Detailed method and horizon rules are in the framework and market-data references.
@@ -54,5 +56,7 @@ Build material forecasts from operating drivers and show the bridge into earning
 ## Deliver The Answer
 
 Lead with the answer in the user's language. Use the report templates for substantive reports and retain their material coverage; a narrow follow-up can be a paragraph or small table. Explain the operating mechanism behind the conclusion, the strongest supporting and opposing evidence, and how they affect financial expectations. Keep facts, calculations/estimates, and judgment distinguishable. Link evidence beside material claims and label dates, units, and financial periods.
+
+Present the economic finding directly. Keep internal valuation categories and their nicknames out of report titles, prose, and screening tables. When relevant, name the quantity being measured, such as 每股预计可分配金额 or 剩余经营现金流占当前市值的比例, and explain the evidence and timing behind it.
 
 Before finishing, check the numbers and assumptions that drive the conclusion, material counterevidence, data freshness, and unresolved limitations. Match verification to those risks. If critical data cannot be verified, give a clearly limited assessment and explain which conclusion remains unsupported; do not manufacture a precise fair value, percentile, or confident buy/sell view.
