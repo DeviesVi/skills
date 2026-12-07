@@ -66,9 +66,9 @@ and worker execution:
 
 ## 2. Dynamic Model, Reasoning Effort & Speed Selection
 
-**Never rely on defaults.** Always pass explicit `-m <model>` and
-`-c model_reasoning_effort=<effort>` on every `codex` launch rather than
-silently inheriting `~/.codex/config.toml`.
+**Never rely on defaults.** Always pass explicit `-m <model>`,
+`-c model_reasoning_effort=<effort>`, and `-c service_tier=<tier>` on every
+`codex` launch rather than silently inheriting `~/.codex/config.toml`.
 
 Use your own judgment—do **not** follow a rigid hardcoded mapping. Inspect the
 live catalog whenever unsure (or after CLI updates) via `codex debug models`
@@ -116,23 +116,40 @@ machine with `codex debug models` or `~/.codex/models_cache.json` /
 
 ### Choosing Speed Tier (`service_tier`)
 
-Decide dynamically based on urgency vs. usage cost, keeping one critical
-compatibility caveat in mind:
+**Always pass `-c service_tier=<default|fast|ultrafast>` explicitly** on every
+launch—never omit it (if `~/.codex/config.toml` sets `ultrafast`, omitting it
+silently uses `ultrafast` on `gpt-6.2-sol` and triggers a warning on other
+models).
 
-- Check advertised speed tiers via `codex debug models` (`additional_speed_tiers`).
-- Currently, `ultrafast` is advertised **only for `gpt-6.2-sol`**; other models
-  (`gpt-6.2-astra`, `gpt-6-luna`, `gpt-6.1-terra`) advertise only `fast`
-  (`priority`) beyond standard speed.
-- If `~/.codex/config.toml` sets `service_tier = "ultrafast"`, launching a
-  non-`sol` model without overriding `service_tier` emits a warning and drops
-  the request to standard speed. Pass `-c service_tier=fast` whenever you want
-  accelerated turnaround on non-`sol` models (or `-c service_tier=ultrafast` /
-  `fast` on `gpt-6.2-sol`).
+- **Verified values** (check `codex debug models` `additional_speed_tiers` for
+  per-model support):
+  - **`default`** — Standard speed, baseline usage cost; supported cleanly on
+    every model with zero warnings, and cleanly overrides `config.toml`. (Do
+    **not** pass `standard` [emits a warning] or `flex` [HTTP 400 error].)
+  - **`fast`** — Accelerated tier (`priority`, ~1.5x–2x speed, higher usage);
+    advertised across current models (`gpt-6.2-astra`, `gpt-6.2-sol`,
+    `gpt-6-luna`, `gpt-6.1-terra`).
+  - **`ultrafast`** — Lowest latency, highest usage; currently advertised
+    **only** for `gpt-6.2-sol`.
+- **Default to `default`; escalate speed only when latency actually matters**:
+  - **`default` (baseline choice)**: Background workers, parallel multi-worker
+    runs, long-horizon hillclimbing/moonshot threads, cluster-compute workers
+    (where cluster queue/runtime dominates LLM latency), and routine audits or
+    refactors.
+  - **`fast`**: Blocking critical-path tasks where the user or lead is actively
+    waiting on the result, or tight interactive debugging/steering loops where
+    quicker turn latency materially accelerates iteration.
+  - **`ultrafast`**: Reserve for genuinely latency-sensitive, short
+    critical-path turns on `gpt-6.2-sol` only. Never pass `ultrafast` to
+    non-`sol` models.
+- **Anti-pattern**: Never pass `-c service_tier=fast` just to silence a
+  `config.toml` `ultrafast` warning on non-`sol` models—pass
+  `-c service_tier=default` whenever standard speed is appropriate.
 
 ## 3. Mandatory `hc` + `codex` Launch Caveats
 
 Check `hc templates` first in case a suitable user template exists (templates
-must also include `--no-daemon` and explicit model/effort flags). Otherwise
+must also include `--no-daemon` and explicit model/effort/speed flags). Otherwise
 launch `codex` directly following these rules:
 
 1. **Interactive only — never `codex exec` inside `hc`**: Workers must stay
@@ -188,7 +205,7 @@ hc run --bg \
   codex --no-daemon \
   -m <chosen-model> \
   -c model_reasoning_effort=<chosen-effort> \
-  [-c service_tier=<fast|ultrafast>] \
+  -c service_tier=<default|fast|ultrafast> \
   [-s read-only] \
   "<self-contained brief>. Do not spawn subagents. Write detailed output to <log-path> and report via: hc send $HC_TERMINAL_ID '<concise summary + metrics + log path>'"
 ```
