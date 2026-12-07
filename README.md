@@ -1,77 +1,116 @@
-# Personal Codex Skills
+# Personal Agent Skills
 
-This repository collects the Codex skills I use across machines. It is designed to be cloned into a normal Git workspace and then synced into the local Codex skills directory.
+This repository collects reusable skills for **Codex** and **Antigravity** across **macOS**, **Linux**, and **Windows**. Every skill lives under `skills/<name>/` and is registered in [skills.manifest.json](skills.manifest.json) with explicit platform (`platforms`) and agent (`targets`) metadata so sync scripts install only compatible skills on each machine.
 
-## Skills
+## Skill Matrix
 
-| Skill | What it does |
-| --- | --- |
-| `arxiv2md` | Converts arXiv papers into clean Markdown through the online arxiv2md REST API, then runs a local cleanup pass for common conversion artifacts. |
-| `global-stock-value-analysis` | Investigates company operations through public sources and connects the evidence to equity valuation across US, China A-share, HK, and global markets. |
+| Skill | Platforms | Targets | What it does |
+| --- | --- | --- | --- |
+| [`arxiv2md`](skills/arxiv2md/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Converts arXiv papers into clean Markdown via the online arxiv2md.org REST API plus a stdlib Python cleanup pass. |
+| [`global-stock-value-analysis`](skills/global-stock-value-analysis/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Investigates company operations through public sources and connects the evidence to equity valuation across US, China A-share, HK, and global markets. |
+| [`codex-subagent`](skills/codex-subagent/SKILL.md) | macOS, Linux *(optional on Windows with `hc`)* | Antigravity | Dynamic model/reasoning/speed selection, lead-vs-worker workflow habits, and `hc` operational caveats for orchestrating interactive `codex` subagents. |
 
 ## Repository Layout
 
 ```text
 .
-├── arxiv2md/
-│   ├── SKILL.md
-│   ├── scripts/
-│   └── ...
-├── global-stock-value-analysis/
-│   ├── SKILL.md
-│   ├── agents/
-│   └── references/
-└── scripts/
-    └── sync-to-codex.ps1
+├── skills.manifest.json              # Platform & target agent metadata for every skill
+├── skills/
+│   ├── arxiv2md/
+│   │   ├── SKILL.md
+│   │   ├── LICENSE
+│   │   └── scripts/
+│   ├── codex-subagent/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   └── global-stock-value-analysis/
+│       ├── SKILL.md
+│       ├── agents/
+│       └── references/
+├── scripts/
+│   ├── sync.py                       # Cross-platform stdlib Python 3 sync tool
+│   ├── sync.sh                       # Thin macOS / Linux wrapper
+│   ├── sync.ps1                      # Thin Windows PowerShell wrapper
+│   └── sync-to-codex.ps1             # Backward-compatible Windows Codex wrapper
+├── AGENTS.md
+└── README.md
 ```
 
-Each skill folder is self-contained and can be copied into a Codex skills directory.
+Each folder under `skills/<name>/` is self-contained and follows standard `SKILL.md` frontmatter conventions.
 
-## Agent Conventions
+## Install Or Sync
 
-This repository includes an `AGENTS.md` file for Codex/agent behavior. The main convention is:
+`scripts/sync.py` auto-detects the current OS, validates `skills.manifest.json`, and syncs only matching skills for the selected target(s). Unrelated skills already present in the destination directory are left untouched.
 
-- Use `uv` for Python installation, virtual environments, dependency resolution, script execution, and package management.
+### Default Destination Paths
 
-## Install Or Sync On Windows
+| Target | macOS / Linux | Windows | Environment Override |
+| --- | --- | --- | --- |
+| `codex` | `~/.codex/skills` *(or `$CODEX_HOME/skills`)* | `%USERPROFILE%\.codex\skills` | `CODEX_SKILLS_DIR` |
+| `antigravity` | `~/.gemini/config/skills` | `%USERPROFILE%\.gemini\config\skills` | `ANTIGRAVITY_SKILLS_DIR` |
 
-Clone this repository, then run:
+### macOS / Linux
+
+```bash
+# Inspect skill compatibility and resolved destination paths
+./scripts/sync.sh --list
+
+# Preview what will be synced on this OS
+./scripts/sync.sh --dry-run
+
+# Sync all matching skills to both Codex and Antigravity (copy mode by default)
+./scripts/sync.sh
+
+# Sync a specific target or skill, or use symlinks to avoid repo/install drift
+./scripts/sync.sh --target antigravity --skill codex-subagent
+./scripts/sync.sh --target codex --mode link
+```
+
+### Windows (PowerShell)
 
 ```powershell
+# Inspect skill compatibility and resolved destination paths
+.\scripts\sync.ps1 --list
+
+# Preview what will be synced on Windows
+.\scripts\sync.ps1 --dry-run
+
+# Sync all Windows-compatible skills to Codex and Antigravity
+.\scripts\sync.ps1
+
+# Backward-compatible Codex-only wrapper (with optional custom destination)
 .\scripts\sync-to-codex.ps1
-```
-
-By default the script syncs these skill folders to:
-
-```text
-$env:USERPROFILE\.codex\skills
-```
-
-To sync somewhere else:
-
-```powershell
 .\scripts\sync-to-codex.ps1 -Destination "D:\path\to\.codex\skills"
 ```
 
-The sync replaces only the matching skill folders in the destination. Other skills in the destination are left untouched.
+### Useful `sync.py` Options
 
-## Manual Install
+Run via `./scripts/sync.sh`, `.\scripts\sync.ps1`, `uv run python scripts/sync.py`, or `python3 scripts/sync.py`:
 
-Copy the desired folders into your Codex skills directory:
+- `--target codex | antigravity | all`: Select target agent(s) (repeatable; default `all`).
+- `--skill <name>`: Sync only specific skill(s) (repeatable).
+- `--os auto | macos | linux | windows`: Override OS detection (useful for previewing another OS's sync plan with `--dry-run`).
+- `--all-platforms`: Bypass platform filtering to force-install a skill tagged for another OS.
+- `--mode copy | link`: Copy folders (default, safe across all platforms) or create symlinks (`link` avoids drift on macOS/Linux; on Windows requires Developer Mode or elevated privileges).
+- `--destination <dir>`: Override the destination folder (requires a single `--target`).
+- `--dry-run`: Print planned operations without modifying disk.
+- `--check`: Validate `skills.manifest.json` and `SKILL.md` frontmatter names, then exit.
 
-```text
-%USERPROFILE%\.codex\skills\arxiv2md
-%USERPROFILE%\.codex\skills\global-stock-value-analysis
-```
+Restart Codex or open a new Antigravity session after copying new skills so they are discovered.
 
-Restart Codex or reload skills after copying.
+## Adding A New Skill
+
+1. Create a self-contained folder under `skills/<skill-name>/` with a `SKILL.md` whose YAML frontmatter `name` matches the folder name.
+2. Register the skill in [skills.manifest.json](skills.manifest.json) with accurate `platforms` (`macos`, `linux`, `windows`) and `targets` (`codex`, `antigravity`).
+3. Keep scripts stdlib-only or `uv`-compatible and document both POSIX and PowerShell invocations if the skill targets multiple OSes.
+4. Validate with `./scripts/sync.sh --check` (or `.\scripts\sync.ps1 --check`) and update the skill matrix above.
 
 ## Notes
 
-- `arxiv2md` is intentionally trimmed to the skill instructions, cleanup script, and license. It uses the public arxiv2md.org API rather than vendoring the upstream service project.
-- `global-stock-value-analysis` routes from `SKILL.md` to focused references. Its operating research workflow investigates products, customers, suppliers, competitors, industry data, and project/regulatory records alongside financial reports. It includes asset/depreciation checks for capital-intensive businesses and requires evidence when judging whether a profit or cash-flow scenario is achievable.
-- These skills are research and workflow helpers. The stock analysis skill is not personalized financial advice.
+- `codex-subagent` targets `antigravity` only so child `codex` workers do not read an orchestration skill intended for the upstream lead agent.
+- `arxiv2md` is intentionally trimmed to the skill instructions, stdlib cleanup script, and license. It uses the public arxiv2md.org API rather than vendoring the upstream service project.
+- `global-stock-value-analysis` routes from `SKILL.md` to focused references for operating research, asset/depreciation checks, and shareholder recovery. It is a research workflow helper, not personalized financial advice.
 
 ## License
 
-Unless a skill folder contains its own license file, the contents are published under the repository license. The `arxiv2md` folder includes its own MIT license.
+Unless a skill folder contains its own license file, the contents are published under the repository license. The `skills/arxiv2md` folder includes its own MIT license.

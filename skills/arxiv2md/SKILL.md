@@ -45,16 +45,28 @@ Returns `{ "arxiv_id", "title", "source_url", "content" }`.
 
 ## Cleanup Script
 
-Use the bundled cleanup script after saving API output:
+Use the bundled stdlib-only Python cleanup script after saving API output (use `uv run python`, or `python3` if `uv` is unavailable).
+
+macOS / Linux:
+
+```bash
+uv run python <skill-dir>/scripts/clean_arxiv2md_markdown.py ./1708.02246.md -o ./1708.02246.cleaned.md
+```
+
+Windows (PowerShell):
 
 ```powershell
 uv run python <skill-dir>\scripts\clean_arxiv2md_markdown.py .\1708.02246.md -o .\1708.02246.cleaned.md
 ```
 
-When arxiv2md frontmatter mixes affiliations into the author list, pass corrected values:
+When arxiv2md frontmatter mixes affiliations into the author list, pass corrected values (use `/` on macOS/Linux or `\` on Windows):
 
-```powershell
-uv run python <skill-dir>\scripts\clean_arxiv2md_markdown.py .\1708.02246.md -o .\1708.02246.cleaned.md --author "Christopher Chamberland" --author "Michael E. Beverland" --affiliation "Institute for Quantum Computing and Department of Physics and Astronomy, University of Waterloo" --affiliation "Station Q Quantum Architectures and Computation Group, Microsoft Research"
+```bash
+uv run python <skill-dir>/scripts/clean_arxiv2md_markdown.py ./1708.02246.md -o ./1708.02246.cleaned.md \
+  --author "Christopher Chamberland" \
+  --author "Michael E. Beverland" \
+  --affiliation "Institute for Quantum Computing and Department of Physics and Astronomy, University of Waterloo" \
+  --affiliation "Station Q Quantum Architectures and Computation Group, Microsoft Research"
 ```
 
 The cleanup pass handles common arxiv2md/ar5iv artifacts:

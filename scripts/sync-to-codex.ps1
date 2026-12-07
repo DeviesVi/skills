@@ -1,31 +1,26 @@
 param(
-    [string]$Destination = "$env:USERPROFILE\.codex\skills"
+    [string]$Destination,
+    [ValidateSet("copy", "link")]
+    [string]$Mode = "copy",
+    [switch]$DryRun,
+    [switch]$AllPlatforms
 )
 
 $ErrorActionPreference = "Stop"
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$skills = @(
-    "arxiv2md",
-    "global-stock-value-analysis"
-)
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$syncPs1 = Join-Path $scriptDir "sync.ps1"
 
-New-Item -ItemType Directory -Force -Path $Destination | Out-Null
-
-foreach ($skill in $skills) {
-    $source = Join-Path $repoRoot $skill
-    $target = Join-Path $Destination $skill
-
-    if (-not (Test-Path -LiteralPath $source)) {
-        throw "Missing skill folder: $source"
-    }
-
-    if (Test-Path -LiteralPath $target) {
-        Remove-Item -LiteralPath $target -Recurse -Force
-    }
-
-    Copy-Item -LiteralPath $source -Destination $target -Recurse
-    Write-Host "Synced $skill -> $target"
+$syncArgs = @("--target", "codex", "--mode", $Mode)
+if ($Destination) {
+    $syncArgs += @("--destination", $Destination)
+}
+if ($DryRun) {
+    $syncArgs += "--dry-run"
+}
+if ($AllPlatforms) {
+    $syncArgs += "--all-platforms"
 }
 
-Write-Host "Done."
+& $syncPs1 @syncArgs
+exit $LASTEXITCODE

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "targets": {
+    "codex": {
+      "description": "OpenAI Codex CLI global skills directory",
+      "default_paths": {
+        "macos": "~/.codex/skills",
+        "linux": "~/.codex/skills",
+        "windows": "%USERPROFILE%\\.codex\\skills"
+      },
+      "env_override": "CODEX_SKILLS_DIR",
+      "home_env_subdir": [
+        "CODEX_HOME",
+        "skills"
+      ]
+    },
+    "antigravity": {
+      "description": "Antigravity global skills directory",
+      "default_paths": {
+        "macos": "~/.gemini/config/skills",
+        "linux": "~/.gemini/config/skills",
+        "windows": "%USERPROFILE%\\.gemini\\config\\skills"
+      },
+      "env_override": "ANTIGRAVITY_SKILLS_DIR"
+    }
+  },
+  "skills": [
+    {
+      "name": "arxiv2md",
+      "path": "skills/arxiv2md",
+      "platforms": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "targets": [
+        "codex",
+        "antigravity"
+      ],
+      "requires": [
+        "curl",
+        "uv or python3"
+      ],
+      "summary": "Convert arXiv papers to clean Markdown via arxiv2md.org REST API plus a local stdlib Python cleanup pass."
+    },
+    {
+      "name": "global-stock-value-analysis",
+      "path": "skills/global-stock-value-analysis",
+      "platforms": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "targets": [
+        "codex",
+        "antigravity"
+      ],
+      "requires": [],
+      "summary": "Investigate company operations through public sources and value listed equities across US, China A-share, HK, and global markets."
+    },
+    {
+      "name": "codex-subagent",
+      "path": "skills/codex-subagent",
+      "platforms": [
+        "macos",
+        "linux"
+      ],
+      "targets": [
+        "antigravity"
+      ],
+      "requires": [
+        "hc (herdr-core)",
+        "codex"
+      ],
+      "notes": "Lead-agent orchestration skill for spawning and steering interactive codex workers via hc. Excluded from Codex's own skills directory to prevent recursive spawning. Primarily macOS/Linux; can be installed on Windows explicitly via --all-platforms or --os macos if running hc on Windows.",
+      "summary": "Dynamic model/reasoning/speed selection, workflow habits, and hc operational caveats for orchestrating interactive codex subagents."
+    }
+  ]
+}
