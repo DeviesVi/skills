@@ -131,17 +131,31 @@ models).
     `gpt-6-luna`, `gpt-6.1-terra`).
   - **`ultrafast`** — Lowest latency, highest usage; currently advertised
     **only** for `gpt-6.2-sol`.
-- **Default to `default`; escalate speed only when latency actually matters**:
-  - **`default` (baseline choice)**: Background workers, parallel multi-worker
-    runs, long-horizon hillclimbing/moonshot threads, cluster-compute workers
-    (where cluster queue/runtime dominates LLM latency), and routine audits or
-    refactors.
-  - **`fast`**: Blocking critical-path tasks where the user or lead is actively
-    waiting on the result, or tight interactive debugging/steering loops where
-    quicker turn latency materially accelerates iteration.
-  - **`ultrafast`**: Reserve for genuinely latency-sensitive, short
-    critical-path turns on `gpt-6.2-sol` only. Never pass `ultrafast` to
-    non-`sol` models.
+- **Check quota pacing & next reset time first**: Once per session (or before
+  launching parallel/heavy batches), run the bundled stdlib script
+  [scripts/codex_quota.py](./scripts/codex_quota.py) (e.g.,
+  `python3 <skill-dir>/scripts/codex_quota.py` or `--json`). It reads the
+  latest local rollout under `$CODEX_HOME/sessions` (zero API calls) and
+  reports `used_percent`, window `elapsed_percent`, next `resets_at`,
+  `time_to_reset`, and an advisory `overall_pacing` (`abundant`, `balanced`,
+  or `tight`). If local session logs are inaccessible or missing, treat pacing
+  as `balanced`.
+- **Combine task latency sensitivity × quota pacing**:
+  - **`abundant`** (usage well behind elapsed window time, window already
+    reset, or near reset with ample remaining quota): Spend surplus headroom
+    before reset—use `fast` on non-`sol` models (or `ultrafast` / `fast` on
+    `gpt-6.2-sol`) more readily for interactive, critical-path, and
+    moderate-length tasks; still keep `default` for pure background or
+    cluster-wait workers where LLM latency is negligible.
+  - **`balanced`** (usage tracking elapsed window time): Anchor on `default`
+    for background, parallel, long-horizon hillclimbing/moonshot, and
+    cluster-compute workers; use `fast` for blocking critical-path steps or
+    tight interactive debugging/steering loops; reserve `ultrafast` for short,
+    latency-sensitive `gpt-6.2-sol` turns only.
+  - **`tight`** (`used_percent >= 80%` with hours left before reset, or well
+    ahead of pace): Lock workers to `default`, avoid `ultrafast` and
+    unnecessary `fast`, and keep concurrency and reasoning effort lean until
+    `resets_at`.
 - **Anti-pattern**: Never pass `-c service_tier=fast` just to silence a
   `config.toml` `ultrafast` warning on non-`sol` models—pass
   `-c service_tier=default` whenever standard speed is appropriate.

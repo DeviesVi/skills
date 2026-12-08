@@ -22,7 +22,8 @@ This repository collects reusable skills for **Codex** and **Antigravity** acros
 │   │   └── scripts/
 │   ├── codex-subagent/
 │   │   ├── SKILL.md
-│   │   └── references/
+│   │   ├── references/
+│   │   └── scripts/
 │   └── global-stock-value-analysis/
 │       ├── SKILL.md
 │       ├── agents/
