@@ -8,6 +8,7 @@ This framework translates public value-investing principles into repeatable anal
 - Warren Buffett / Berkshire Hathaway: business ownership, intrinsic value, owner earnings, durable competitive advantages, capable and honest managers, and disciplined capital allocation.
 - Charlie Munger: circle of competence, inversion, opportunity cost, mental models, incentives, and avoiding obvious stupidity.
 - Duan Yongping: buying stocks is buying companies; focus on business model, corporate culture, and price; avoid businesses that are hard to understand; avoid leverage and short-term speculation.
+- Secondary lens (Benjamin Graham / early Buffett): when value rests on verifiable realizable assets or finite remaining operating cash rather than durable compounding, margin of safety comes from conservative shareholder recovery and capital return rather than a long-term moat.
 
 ## Buffett Gates
 
@@ -70,6 +71,19 @@ Then test durability:
 - Is regulation strengthening or weakening the moat?
 - Is growth expanding the moat or stretching it?
 
+## Secondary Lens: Asset-Backed And Finite-Life Cases
+
+Durable business ownership remains the default lens. Apply this secondary lens only when operating and financial evidence shows that realizable assets materially support the share price or that a structurally declining business can still recover meaningful cash over a finite life (see [shareholder recovery](shareholder-recovery.md)). Never use it to excuse buying an ordinary weak business merely because its headline multiple looks cheap.
+
+When this lens applies, adjust the gates rather than skipping discipline:
+- **What replaces a moat**: Long-term compounding is not required, because the thesis does not depend on perpetual reinvestment. Instead, the thesis requires bounded downside, verifiable realizable asset values or visible remaining cash flows, and no accelerating burn that consumes the cushion.
+- **Margin of safety**: Comes from a wide discount to conservative, net realizable proceeds or discounted remaining cash attributable to common equity (after senior claims, taxes, disposal/closure costs, and waiting drag), not headline P/B, book value, or trailing cash-flow yield alone.
+- **Governance and capital return remain non-negotiable**: Management integrity and minority-shareholder treatment still apply, focused on whether value will actually reach common shareholders: control over disposals or payouts, payout history, related-party leakage, and risk of value-destroying reinvestment.
+- **Time as the core inversion risk**: Unlike quality compounders where time works for the owner, asset-backed and finite-life cases face time erosion. Prolonged waiting, ongoing operating burn, or poor redeployment of proceeds can erase an initial bargain.
+- **Bounded ownership and "too hard"**: Treat the position as a finite recovery thesis with a clear realization or payout path rather than a forever holding, and still label it "too hard" when asset realizability, liabilities, or controlling-shareholder incentives cannot be verified.
+
+Keep internal category labels and nicknames (such as "cigar-butt") out of user-facing report titles and prose; state the economic recovery basis directly.
+
 ## Output Additions
 
 When appropriate, add a compact philosophy block:
@@ -83,7 +97,7 @@ When appropriate, add a compact philosophy block:
 | Owner earnings quality | Strong / mixed / weak |
 | Inversion risk | Main way the thesis could fail |
 
-Do not force every report to be long. For quick notes, include only the gates that change the conclusion.
+Do not force every report to be long. For quick notes, include only the gates that change the conclusion. In asset-backed or finite-life cases, adapt the "Right business" and "Right price" checks to focus on realizable recovery, payout governance, and time-erosion risk rather than forcing a long-term moat test.
 
 ## Further Reading
 
@@ -92,3 +106,5 @@ Do not force every report to be long. For quick notes, include only the gates th
 - Poor Charlie's Almanack: Munger's mental models, inversion, incentives, and psychology of human misjudgment.
 - Morningstar Economic Moat methodology: moat sources including intangible assets, switching costs, network effect, cost advantage, and efficient scale.
 - Public Duan Yongping interviews and Q&A: buying stocks as buying companies, understanding business models, corporate culture, and future cash flow.
+- Benjamin Graham, *Security Analysis* and *The Intelligent Investor*: margin of safety, net-current-asset discipline, and conservative balance-sheet protection.
+- Berkshire Hathaway 1989 shareholder letter: the limits of "cigar-butt" investing, why time erodes weak businesses, and why durable business ownership remains the primary preference.
