@@ -96,8 +96,8 @@ def analyze_window(window: dict[str, Any], now_utc: dt.datetime, local_tz: dt.tz
     if resets_at_epoch is None:
         if used_pct >= 80.0:
             result["pacing"] = "tight"
-        elif used_pct <= 35.0:
-            result["pacing"] = "abundant"
+        else:
+            result["pacing"] = "balanced"
         return result
 
     reset_utc = dt.datetime.fromtimestamp(float(resets_at_epoch), tz=dt.timezone.utc)
@@ -111,8 +111,8 @@ def analyze_window(window: dict[str, Any], now_utc: dt.datetime, local_tz: dt.tz
         result["already_reset"] = True
         result["time_to_reset"] = f"reset {format_duration(sec_left)} ago"
         result["elapsed_percent"] = 0.0
-        result["headroom_vs_pace"] = 100.0
-        result["pacing"] = "abundant"
+        result["headroom_vs_pace"] = 0.0
+        result["pacing"] = "reset"
         return result
 
     result["time_to_reset"] = format_duration(sec_left)
@@ -128,15 +128,34 @@ def analyze_window(window: dict[str, Any], now_utc: dt.datetime, local_tz: dt.tz
         result["elapsed_percent"] = round(elapsed_pct, 1)
         result["headroom_vs_pace"] = round(headroom, 1)
 
-    if (used_pct >= 80.0 and hours_left > 4.0) or (
-        headroom is not None and used_pct >= 50.0 and headroom <= -15.0 and hours_left >= 6.0
-    ):
+    is_tight = (
+        (used_pct >= 80.0 and hours_left > 4.0)
+        or (used_pct >= 90.0 and hours_left > 1.0)
+        or (
+            headroom is not None
+            and used_pct >= 50.0
+            and headroom <= -15.0
+            and hours_left >= 6.0
+        )
+    )
+
+    if window_min and float(window_min) >= 2880.0:
+        # Multi-day window (e.g., 7d): only count as surplus near the end of the window.
+        is_surplus = (hours_left <= 24.0 and remaining_pct >= 40.0) or (
+            hours_left <= 12.0 and remaining_pct >= 25.0
+        )
+    elif window_min and float(window_min) > 0 and elapsed_pct is not None:
+        # Short window (e.g., 5h/24h): require late-window elapsed progress and ample remaining quota.
+        is_surplus = (elapsed_pct >= 75.0 and remaining_pct >= 40.0) or (
+            elapsed_pct >= 85.0 and remaining_pct >= 25.0
+        )
+    else:
+        is_surplus = hours_left <= 12.0 and remaining_pct >= 40.0
+
+    if is_tight:
         result["pacing"] = "tight"
-    elif used_pct <= 65.0 and (
-        (headroom is not None and headroom >= 15.0)
-        or (remaining_pct >= 35.0 and hours_left <= 24.0)
-    ):
-        result["pacing"] = "abundant"
+    elif is_surplus:
+        result["pacing"] = "surplus"
     else:
         result["pacing"] = "balanced"
 
@@ -185,35 +204,72 @@ def collect_latest_rate_limits(rollouts: list[Path]) -> dict[str, dict[str, Any]
     return latest
 
 
+def combine_limit_pacing(windows: dict[str, dict[str, Any]]) -> str:
+    entries = list(windows.values())
+    if not entries:
+        return "unknown"
+    if any(w["pacing"] == "tight" for w in entries):
+        return "tight"
+    surplus_windows = [w for w in entries if w["pacing"] == "surplus"]
+    if surplus_windows:
+        max_surplus_min = max(float(w.get("window_minutes") or 0) for w in surplus_windows)
+        blocking = False
+        for w in entries:
+            if w["pacing"] in ("surplus", "reset"):
+                continue
+            w_min = float(w.get("window_minutes") or 0)
+            # A shorter window (e.g., 5h) with ample remaining quota (>=40%) does not
+            # block spending expiring surplus on a longer window (e.g., 7d), while a
+            # longer balanced window still prevents a short window from claiming surplus.
+            if (
+                max_surplus_min > 0
+                and 0 < w_min < max_surplus_min
+                and w["remaining_percent"] >= 40.0
+            ):
+                continue
+            blocking = True
+            break
+        if not blocking:
+            return "surplus"
+    # Freshly reset windows alone start at balanced (not surplus).
+    return "balanced"
+
+
 def combine_pacing(bands: list[str]) -> str:
     if "tight" in bands:
         return "tight"
     if "balanced" in bands:
         return "balanced"
-    if "abundant" in bands:
-        return "abundant"
+    if "surplus" in bands:
+        return "surplus"
     return "unknown"
 
 
 def speed_guidance_for(pacing: str) -> str:
-    if pacing == "abundant":
+    if pacing == "surplus":
         return (
-            "Abundant headroom before reset: prefer fast (or ultrafast on gpt-6.2-sol) "
-            "for interactive/critical-path and moderate tasks; keep default for pure "
-            "background/cluster-wait jobs."
+            "Expiring end-of-window surplus: keep default as baseline (and for "
+            "concurrent/long-horizon/background/cluster-wait jobs); fast may be "
+            "used selectively for <=1 active short-to-moderate focused worker before "
+            "reset; ultrafast still requires explicit user request on gpt-6.2-sol."
         )
     if pacing == "tight":
         return (
-            "Tight quota relative to reset horizon: lock workers to default speed, "
-            "avoid ultrafast/unnecessary fast, and keep concurrency & effort lean."
+            "Tight quota relative to reset horizon: hard-lock all workers to default "
+            "speed (no auto fast or ultrafast) and keep concurrency & effort lean."
         )
     if pacing == "balanced":
         return (
-            "On-pace usage: default speed for background/parallel/long-horizon/cluster "
-            "work; fast for blocking critical-path or tight interactive loops; "
-            "ultrafast sparingly on gpt-6.2-sol only."
+            "Default-first pacing: use default speed for nearly all launches (never "
+            "auto-use fast on gpt-6.2-astra, high+ effort, concurrent/long-horizon/"
+            "background/cluster-wait jobs, or merely because lead calls hc wait); "
+            "allow auto fast only for <=1 quick 1-2 turn interactive luna/sol "
+            "(low/medium) task; ultrafast only on explicit user request."
         )
-    return "No active quota snapshot: fall back to balanced task-based speed selection."
+    return (
+        "No active quota snapshot: treat as balanced (default-first speed; "
+        "auto fast only for <=1 quick 1-2 turn interactive luna/sol low/medium task)."
+    )
 
 
 def build_report(codex_home: Path, max_files: int) -> dict[str, Any]:
@@ -236,12 +292,15 @@ def build_report(codex_home: Path, max_files: int) -> dict[str, Any]:
             if isinstance(win, dict):
                 analyzed = analyze_window(win, now_utc, local_tz)
                 windows[key] = analyzed
-                all_bands.append(analyzed["pacing"])
+        limit_pacing = combine_limit_pacing(windows)
+        if limit_pacing != "unknown":
+            all_bands.append(limit_pacing)
 
         limits_out.append(
             {
                 "limit_id": limit_id,
                 "limit_name": entry["limit_name"],
+                "pacing": limit_pacing,
                 "snapshot_at_local": entry["timestamp_dt"]
                 .astimezone(local_tz)
                 .strftime("%Y-%m-%d %H:%M %Z"),
@@ -287,7 +346,7 @@ def print_human(report: dict[str, Any]) -> None:
             if w["already_reset"]:
                 print(
                     f"    {wname} ({w['window_label']}): window already reset ({w['time_to_reset']}); "
-                    f"last recorded used={w['used_percent']}% -> pacing={w['pacing']}"
+                    f"last recorded used={w['used_percent']}% -> pacing={w['pacing']} (fresh window)"
                 )
             else:
                 pace_part = (

@@ -5,11 +5,12 @@ description: >-
   operational caveats for orchestrating interactive `codex` subagents via `hc`
   (herdr-core). Use whenever delegating coding, debugging, review, cluster
   compute, or quantitative optimization/research to `codex` workers. Enforces
-  explicit difficulty-based selection of model, reasoning effort, and speed
-  tier instead of config defaults, consolidates lead-vs-worker division of
-  labor and scientific verification habits, covers `hc` + `codex` launch/wait/
-  isolation/cleanup caveats, and provides flexible orchestration patterns
-  (including optional hillclimber + moonshot exploration).
+  explicit difficulty-based selection of model and reasoning effort plus
+  default-first speed-tier discipline instead of config defaults, consolidates
+  lead-vs-worker division of labor and scientific verification habits, covers
+  `hc` + `codex` launch/wait/isolation/cleanup caveats, and provides flexible
+  orchestration patterns (including optional hillclimber + moonshot
+  exploration).
 ---
 
 # Orchestrating `codex` Subagents via `hc`
@@ -67,8 +68,9 @@ and worker execution:
 ## 2. Dynamic Model, Reasoning Effort & Speed Selection
 
 **Never rely on defaults.** Always pass explicit `-m <model>`,
-`-c model_reasoning_effort=<effort>`, and `-c service_tier=<tier>` on every
-`codex` launch rather than silently inheriting `~/.codex/config.toml`.
+`-c model_reasoning_effort=<effort>`, and `-c service_tier=default` (or a
+strictly justified exception tier; see below) on every `codex` launch rather
+than silently inheriting `~/.codex/config.toml`.
 
 Use your own judgment—do **not** follow a rigid hardcoded mapping. Inspect the
 live catalog whenever unsure (or after CLI updates) via `codex debug models`
@@ -116,49 +118,67 @@ machine with `codex debug models` or `~/.codex/models_cache.json` /
 
 ### Choosing Speed Tier (`service_tier`)
 
-**Always pass `-c service_tier=<default|fast|ultrafast>` explicitly** on every
-launch—never omit it (if `~/.codex/config.toml` sets `ultrafast`, omitting it
-silently uses `ultrafast` on `gpt-6.2-sol` and triggers a warning on other
-models).
+**Default-first rule**: Always pass `-c service_tier=default` explicitly on
+every launch—never omit it (another machine's `~/.codex/config.toml` may set a
+non-default tier). Treat `fast` as a rare, strictly gated exception rather than
+a routine choice.
 
 - **Verified values** (check `codex debug models` `additional_speed_tiers` for
   per-model support):
   - **`default`** — Standard speed, baseline usage cost; supported cleanly on
-    every model with zero warnings, and cleanly overrides `config.toml`. (Do
-    **not** pass `standard` [emits a warning] or `flex` [HTTP 400 error].)
-  - **`fast`** — Accelerated tier (`priority`, ~1.5x–2x speed, higher usage);
-    advertised across current models (`gpt-6.2-astra`, `gpt-6.2-sol`,
-    `gpt-6-luna`, `gpt-6.1-terra`).
-  - **`ultrafast`** — Lowest latency, highest usage; currently advertised
-    **only** for `gpt-6.2-sol`.
+    every model with zero warnings, and cleanly overrides `config.toml`.
+    **Mandatory baseline for nearly all launches.** (Do **not** pass `standard`
+    [emits a warning] or `flex` [HTTP 400 error].)
+  - **`fast`** — Accelerated tier (`priority`, ~1.5x–2x speed, significantly
+    higher quota burn); advertised across current models (`gpt-6.2-astra`,
+    `gpt-6.2-sol`, `gpt-6-luna`, `gpt-6.1-terra`). Allowed **only** via the
+    narrow allowlist below.
+  - **`ultrafast`** — Lowest latency, highest burn; currently advertised
+    **only** for `gpt-6.2-sol`. **Never auto-enable `ultrafast`**—use it
+    **only** when the user explicitly requests `ultrafast`.
 - **Check quota pacing & next reset time first**: Once per session (or before
   launching parallel/heavy batches), run the bundled stdlib script
   [scripts/codex_quota.py](./scripts/codex_quota.py) (e.g.,
   `python3 <skill-dir>/scripts/codex_quota.py` or `--json`). It reads the
   latest local rollout under `$CODEX_HOME/sessions` (zero API calls) and
   reports `used_percent`, window `elapsed_percent`, next `resets_at`,
-  `time_to_reset`, and an advisory `overall_pacing` (`abundant`, `balanced`,
-  or `tight`). If local session logs are inaccessible or missing, treat pacing
-  as `balanced`.
-- **Combine task latency sensitivity × quota pacing**:
-  - **`abundant`** (usage well behind elapsed window time, window already
-    reset, or near reset with ample remaining quota): Spend surplus headroom
-    before reset—use `fast` on non-`sol` models (or `ultrafast` / `fast` on
-    `gpt-6.2-sol`) more readily for interactive, critical-path, and
-    moderate-length tasks; still keep `default` for pure background or
-    cluster-wait workers where LLM latency is negligible.
-  - **`balanced`** (usage tracking elapsed window time): Anchor on `default`
-    for background, parallel, long-horizon hillclimbing/moonshot, and
-    cluster-compute workers; use `fast` for blocking critical-path steps or
-    tight interactive debugging/steering loops; reserve `ultrafast` for short,
-    latency-sensitive `gpt-6.2-sol` turns only.
-  - **`tight`** (`used_percent >= 80%` with hours left before reset, or well
-    ahead of pace): Lock workers to `default`, avoid `ultrafast` and
-    unnecessary `fast`, and keep concurrency and reasoning effort lean until
-    `resets_at`.
-- **Anti-pattern**: Never pass `-c service_tier=fast` just to silence a
-  `config.toml` `ultrafast` warning on non-`sol` models—pass
-  `-c service_tier=default` whenever standard speed is appropriate.
+  `time_to_reset`, and an advisory `overall_pacing` (`surplus`, `balanced`, or
+  `tight`). Missing/unreadable session logs and freshly reset windows are
+  treated as `balanced` (never `surplus`).
+- **Hard red lines (never auto-enable `fast`)**:
+  - **Waiting is not a justification**: Never treat "the lead agent will run
+    `hc wait` for this worker" as a blocking critical-path reason to enable
+    `fast`.
+  - **No expensive model/effort combinations under normal pacing**: Under
+    `balanced` (or unknown) pacing, **never** auto-enable `fast` on
+    `gpt-6.2-astra` or any task using `high`, `xhigh`, `max`, or `ultra`
+    reasoning effort.
+  - **No bulk, long-horizon, or idle-wait workloads**: Never auto-enable `fast`
+    on concurrent multi-worker batches (`>1` active worker), long-horizon
+    hillclimbing/moonshot runs, background tasks, or cluster-wait workers.
+  - **Concurrency cap**: Never run more than **1 active `fast` worker** at a
+    time.
+  - **Hard-lock when `tight`**: When `overall_pacing=tight`, lock all workers
+    to `default`—no automatic `fast` or `ultrafast` at all—and keep concurrency
+    and reasoning effort lean until `resets_at`.
+- **Narrow allowlist for `fast`**:
+  1. **Explicit user request (override)**: The user explicitly asks for speed /
+     `fast` on the current task (note if quota pacing is `tight`).
+  2. **Very short interactive turnaround (`balanced`, subject to all red lines
+     above)**: A small, user-waiting interactive fix or check (expected 1–2
+     quick turns) running on a lightweight/general model (`gpt-6-luna` or
+     `gpt-6.2-sol`) at `low` or `medium` effort.
+  3. **Expiring end-of-window surplus (`surplus`)**: `codex_quota.py` reports
+     `overall_pacing=surplus` (for multi-day windows like 7d: `<= 24h` to reset
+     with `>= 40%` remaining, or `<= 12h` with `>= 25%` remaining; freshly reset
+     windows never qualify). In `surplus`, `fast` may be used selectively for a
+     single short-to-moderate focused worker (including a single scoped
+     higher-effort or `gpt-6.2-astra` turn) before quota expires—still subject
+     to the `<=1` active `fast` worker cap and keeping `default` for
+     concurrent, long-horizon, background, or cluster-wait jobs.
+- **Anti-pattern**: Never pass `-c service_tier=fast` out of habit or to
+  silence a `config.toml` warning on non-`sol` models—always pass
+  `-c service_tier=default`.
 
 ## 3. Mandatory `hc` + `codex` Launch Caveats
 
@@ -219,10 +239,13 @@ hc run --bg \
   codex --no-daemon \
   -m <chosen-model> \
   -c model_reasoning_effort=<chosen-effort> \
-  -c service_tier=<default|fast|ultrafast> \
+  -c service_tier=default \
   [-s read-only] \
   "<self-contained brief>. Do not spawn subagents. Write detailed output to <log-path> and report via: hc send $HC_TERMINAL_ID '<concise summary + metrics + log path>'"
 ```
+
+Keep `-c service_tier=default` unless an explicit exception in Section 2
+(`fast` allowlist or explicit user-requested `ultrafast`) applies.
 
 ## 4. Event-Driven Coordination, Steering & Cleanup
 
