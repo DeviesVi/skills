@@ -249,9 +249,10 @@ def speed_guidance_for(pacing: str) -> str:
     if pacing == "surplus":
         return (
             "Expiring end-of-window surplus: keep default as baseline (and for "
-            "concurrent/long-horizon/background/cluster-wait jobs); fast may be "
+            "concurrent/long-horizon/persistent/background/cluster-wait jobs); fast may be "
             "used selectively for <=1 active short-to-moderate focused worker before "
-            "reset; ultrafast still requires explicit user request on gpt-6.2-sol."
+            "reset; ultrafast still requires explicit user request on supported models "
+            "(e.g., gpt-6.2-sol)."
         )
     if pacing == "tight":
         return (
@@ -261,10 +262,10 @@ def speed_guidance_for(pacing: str) -> str:
     if pacing == "balanced":
         return (
             "Default-first pacing: use default speed for nearly all launches (never "
-            "auto-use fast on gpt-6.2-astra, high+ effort, concurrent/long-horizon/"
-            "background/cluster-wait jobs, or merely because lead calls hc wait); "
-            "allow auto fast only for <=1 quick 1-2 turn interactive luna/sol "
-            "(low/medium) task; ultrafast only on explicit user request."
+            "auto-use fast on Astra models like gpt-6.3-astra, high+/persistent effort, "
+            "concurrent/long-horizon/persistent/background/cluster-wait jobs, or merely "
+            "because lead calls hc wait); allow auto fast only for <=1 quick 1-2 turn "
+            "interactive luna/sol (low/medium) task; ultrafast only on explicit user request."
         )
     return (
         "No active quota snapshot: treat as balanced (default-first speed; "

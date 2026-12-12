@@ -1,11 +1,65 @@
 # Codex Subagent Prompt Templates & Checklists
 
 Adapt these templates freely to fit the task, chosen model/effort, and
-orchestration pattern. Replace bracketed placeholders before sending.
+orchestration pattern. Replace bracketed placeholders and omit irrelevant lines
+before sending. Build multi-line briefs with a single-quoted heredoc (`<<'TASK'`)
+so shell expressions in the brief stay inert.
 
 ---
 
-## 1. Standard Engineering / Compute Worker Brief
+## 1. End-to-End Frontier / Astra Task Brief (`gpt-6.3-astra`, incl. `persistent`)
+
+Use for hard, cohesive problems where one session owns investigation through
+verified delivery. Keep project conventions and output requirements; omit
+generic style boilerplate and mandatory experiment diaries.
+
+```sh
+brief=$(cat <<'TASK'
+Deliver [outcome] for [audience or use case] in [workspace / branch].
+The original request is: [original request and essential context].
+Preserve [hard constraints / invariants / protected files]. You may change [permitted scope].
+
+Required outcome & acceptance checks:
+- Prove it works with [exact acceptance checks or review criteria].
+- Stretch goal: An exceptional result would also [major improvement], unless [evidence that would rule it out]. (A first passing result may still leave the hardest problem unsolved.)
+
+Execution guidance:
+- Identify the hardest assumption or most promising bold idea and test it early.
+- Challenge my proposed approach if you see a stronger one; follow the evidence through implementation and verification, preserving the best verified result.
+- Before finishing, try to break the result on [realistic failure case / adversarial input] and fix material gaps within scope.
+- [For all-input guarantees: explain why the change preserves the invariant and test adversarial cases—passing a sample alone does not prove equivalence.]
+- [For creative/design work: optimize for the audience above against these concrete criteria: <criteria>.]
+
+Limits & boundaries:
+- Work within [time, compute, or cost limits; for timed runs, include a handoff deadline leaving time for verification].
+- Do not spawn subagents (no recursive `hc` agent launches).
+- Flag decisions that require me, continue unaffected work, and ask before changing the requested deliverable.
+- Return the artifact, decisive evidence, and any unresolved limitation.
+TASK
+)
+# Direct launch (preferred when passing -m / -c flags at startup):
+hc run --bg \
+  --name <worker-name> \
+  --cwd "<working-dir>" \
+  --label "task=<id>" --label "role=astra" -- \
+  codex --no-daemon \
+  -m gpt-6.3-astra \
+  -c model_reasoning_effort=<xhigh|max|persistent> \
+  -c service_tier=default \
+  "$brief
+Report via: hc send $HC_TERMINAL_ID '<done|blocked> | <concise outcome & decisive evidence> | <artifact/log paths>'"
+
+# Or, if sending into an already-idle session:
+# hc send --if idle <worker-name> "$brief
+# Report via: hc send $HC_TERMINAL_ID '<done|blocked> | <concise outcome & decisive evidence> | <artifact/log paths>'"
+```
+
+---
+
+## 2. Standard Scoped Engineering / Compute Worker Brief
+
+Use for tightly bounded implementation, scripts, tests, demos, or cluster jobs
+(e.g., `gpt-6-luna` or `gpt-6.2-sol`).
 
 ```text
 Role: Implementation / compute worker on [branch or worktree path].
@@ -32,7 +86,7 @@ Deliverables & Reporting:
 
 ---
 
-## 2. Read-Only Code Review / Audit Worker Brief (`-s read-only`)
+## 3. Read-Only Code Review / Audit Worker Brief (`-s read-only`)
 
 ```text
 Role: Read-only auditor / reviewer.
@@ -54,7 +108,7 @@ Deliverables & Reporting:
 
 ---
 
-## 3. Eval Soundness Audit Checklist (For Measurable Optimization)
+## 4. Eval Soundness Audit Checklist (For Measurable Optimization)
 
 Verify before spawning hillclimbing workers:
 
@@ -68,33 +122,36 @@ Verify before spawning hillclimbing workers:
 
 ---
 
-## 4. Main Hillclimber Prompt Template (Measurable Metric)
+## 5. Main Hillclimber Prompt Template (Measurable Metric)
 
 ```text
 Role: Main hillclimber in isolated worktree [worktree path] on branch [branch name].
 
 Objective & Metric:
 - Optimize: [exact metric name and formula] ([higher / lower] is better).
-- Verified baseline: [baseline score] (runtime: [baseline runtime]).
-- Target: [target score or improvement goal].
-- Eval command: `[exact command]`
+- Verified baseline: [baseline score and conditions] (runtime: [baseline runtime]).
+- Target / stretch goal: [target score or practical limit to move].
+- Eval command: `[exact command and inputs]`
 
 Hard Constraints:
-- Do NOT modify eval, benchmark, or scoring files: [eval file paths].
-- Respect hard limits: [runtime, memory, exactness, allowed libraries/data].
+- Do NOT modify eval, benchmark, scoring files, fixtures, or held-out data: [eval file paths].
+- Respect hard limits: [runtime, memory, exactness, allowed libraries/data, stop condition / handoff deadline].
 - Do not spawn subagents.
-- Never claim an improvement without running the eval cleanly and verifying constraints.
+- Never claim an improvement without running the eval cleanly under comparable conditions (repeating noisy measurements).
+- For an all-input guarantee, explain why the change preserves the invariant and test adversarial cases; passing a sample alone does not prove equivalence.
 
 Operating Loop:
-1. Form a concrete hypothesis, implement one clean change, run the eval, and record exact baseline vs. new score + runtime in [main-log.md path].
-2. Keep reproducible gains (commit clean checkpoints); revert or branch away from regressions.
-3. After each meaningful milestone (or if stalled after 2–3 hypotheses), report concisely via:
+1. Ask what change could move the practical limit; test that bold idea early against the simplest credible alternative.
+2. If local tuning stalls, reconsider the algorithm, representation, or problem formulation rather than tweaking parameters blindly.
+3. Preserve the strongest reproducible candidate (commit clean checkpoints); revert or branch away from regressions. Use a fast proxy for exploration if useful, then verify winners on the full workload.
+4. Record absolute results, deltas, trade-offs, and reproduction commands in [main-log.md path] (keep concise).
+5. After each meaningful milestone (or if stalled after 2–3 hypotheses), report concisely via:
    hc send $HC_TERMINAL_ID "main | best=<score> (delta=<diff>) | latest=<1-line summary> | log: <main-log.md path>"
 ```
 
 ---
 
-## 5. Optional Moonshot Explorer Prompt Template
+## 6. Optional Moonshot Explorer Prompt Template
 
 ```text
 Role: Dedicated moonshot explorer in isolated worktree [worktree path] on branch [branch name].
@@ -110,14 +167,26 @@ Moonshot Mandate (Think Out of the Box):
 - Test each hypothesis cleanly against the eval (or a crisp diagnostic proving why it works or fails). Structural negative results are also valuable.
 
 Deliverables & Reporting:
-- Document every hypothesis, mechanism, failure mode, and verified score in [moonshot-log.md path].
+- Document each hypothesis, mechanism, failure mode, and verified score in [moonshot-log.md path].
 - Report after testing each major hypothesis or finding a breakthrough via:
   hc send $HC_TERMINAL_ID "moonshot | best=<score> | idea=<1-line mechanism> | verdict=<breakthrough|promising|ruled-out> | log: <moonshot-log.md path>"
 ```
 
 ---
 
-## 6. Live Steering & Cross-Pollination (`hc send`)
+## 7. Live Steering & Cross-Pollination (`hc send`)
+
+Prefer `hc send --if idle <worker> ...` when the worker is waiting for follow-up,
+or `hc send <worker> ...` to inject decisive evidence mid-run.
+
+### Bottleneck / Counterexample Steering (Same Session)
+
+```text
+Counterexample / bottleneck update:
+- [Concrete failing case or measured bottleneck, e.g., "The current change helps small inputs, but the full run still spends 80% of its time rebuilding the index."]
+- Check that measurement / failure case. Can we [structural question or alternative]?
+- Keep the current best available and compare on the same workload, including [adversarial / invalidation cases]. Continue toward the original goal within the remaining budget, and report via `hc send $HC_TERMINAL_ID`.
+```
 
 ### Cross-Pollinating a Discovery Between Workers
 
@@ -139,6 +208,8 @@ Steering update:
 - Verify protected/eval files are untouched (`git status`), run `[verification command]`, record findings in [log path], and report via `hc send $HC_TERMINAL_ID`.
 ```
 
-When escalating a stalled worker to a stronger model or higher reasoning effort:
-inspect its log and `git diff` first so the new worker starts with a concise
-handoff of the verified baseline and already-ruled-out paths.
+For monitoring runs, specify the source, condition to watch for, permitted
+response, and deadline or terminal event. When escalating a stalled worker to a
+stronger model or higher reasoning effort, inspect its log and `git diff` first
+so the new worker starts with a concise handoff of the verified baseline and
+already-ruled-out paths.
