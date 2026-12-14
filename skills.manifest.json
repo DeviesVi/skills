@@ -56,7 +56,22 @@
         "antigravity"
       ],
       "requires": [],
-      "summary": "Investigate company operations through public sources and value listed equities across US, China A-share, HK, and global markets."
+      "summary": "Investigate company operations, human/incentive dynamics, and intrinsic value of listed equities across US, China A-share, HK, and global markets."
+    },
+    {
+      "name": "business-human-dynamics",
+      "path": "skills/business-human-dynamics",
+      "platforms": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "targets": [
+        "codex",
+        "antigravity"
+      ],
+      "requires": [],
+      "summary": "Analyze companies, organizations, markets, and financial products through real human incentives, role tensions, counterparty behavior, and multi-actor debate."
     },
     {
       "name": "codex-subagent",

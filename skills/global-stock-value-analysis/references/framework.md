@@ -41,7 +41,8 @@ Risk and red flags:
 - rising receivables/inventory faster than sales
 - large related-party transactions
 - frequent accounting changes or restatements
-- weak audit/governance signals
+- weak audit/governance signals or sudden "brake-layer" exits (unexplained CFO, chief accounting officer, general counsel, CRO, or auditor departures)
+- structural principal-agent misalignment: KPI formulas rewarding revenue/scale without ROIC or cash-flow discipline, chronic buybacks merely offsetting SBC dilution, high controlling-shareholder pledge ratios, repeated discounted refinancing/resets, or persistent cash hoarding with weak minority payouts
 - high refinancing need during tight credit conditions
 - aggressive capitalized costs or non-GAAP adjustments
 - too much reliance on leverage, refinancing, short-term price momentum, or multiple expansion
@@ -63,7 +64,7 @@ Final score = weighted average. Do not let a cheap valuation override severe fin
 
 Apply a hard cap when needed:
 - If circle of competence is "too hard", cap the final score at 3 unless the user only wants exploratory research.
-- If governance or accounting quality is poor, cap the final score at 3 even when valuation is statistically cheap.
+- If governance, accounting quality, or structural incentive alignment against minority shareholders is poor and lacks credible checks, cap the final score at 3 even when valuation is statistically cheap.
 - If leverage creates plausible permanent impairment, cap the final score at 3.5 unless downside protection is exceptional.
 
 ## Valuation Discipline
@@ -73,6 +74,8 @@ Use normalized fundamentals when current earnings are cyclical, temporarily depr
 Derive material forecast inputs from the researched operating model. Show the bridge from demand, volume, pricing, mix, utilization or customer retention to margins, reinvestment, and cash attributable to shareholders. Label guidance, third-party forecasts, analyst calculations, and unsupported inputs separately. Link to the evidence rather than choosing round-number profit or cash-flow scenarios as if they were forecasts.
 
 When using a reverse valuation or sensitivity table, investigate whether its requirements can be achieved. Numerical plausibility is not a supported base case. Separate a temporary capital-spending trough or depreciation benefit from cash that can persist through replacement cycles. Use the [cash-flow and feasibility checks](operating-research.md#connect-operations-to-earnings-and-shareholder-cash) when ownership, asset renewal, or financing materially affects value.
+
+**Counterparty & cash-leakage check**: Before declaring a stock cheap or expensive, ask *who is on the other side of today's price and why* (e.g., institutional redemption/benchmark-hugging constraints vs. informed insiders or industry participants exiting structural decay). Where persistent agency costs exist (real SBC dilution, empire-building reinvestment, trapped/unreturned cash), reflect them explicitly in owner earnings, governance discount, or hurdle rate (compose with sibling [business-human-dynamics](../../business-human-dynamics/SKILL.md) when human/counterparty forces are a primary valuation driver).
 
 Common methods:
 - DCF: best for companies with visible cash generation.

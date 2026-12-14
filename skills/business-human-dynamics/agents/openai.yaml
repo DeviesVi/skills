@@ -1,0 +1,8 @@
+interface:
+  display_name: "Business Human Dynamics"
+  short_description: "Plain-spoken analysis of human incentives, role tensions, and multi-party business dynamics."
+  brand_color: "#D97706"
+  default_prompt: "Use $business-human-dynamics to analyze the real people, incentives, role tensions, rhetoric, and turning points driving this business, organization, or market situation—weighing both what helps and what hurts in plain investor language."
+
+policy:
+  allow_implicit_invocation: true

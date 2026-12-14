@@ -3,13 +3,13 @@
 Use these formats for substantive stock reports. Their coverage keeps the analysis consistent; a focused follow-up or an explicit request for brevity can use a direct answer with the relevant evidence, dates, and uncertainty.
 
 Rules:
-- Use the selected format's order by default. The user's requested format takes precedence. Localize headings to the answer's language.
+- Use the selected format's order by default, adapting emphasis to the **1-3 decisive crux variables** that actually govern the investment decision. Compress or omit low-signal sections rather than padding; the user's requested format always takes precedence. Localize headings to the answer's language.
 - Preserve material coverage; combine adjacent sections for a concise note rather than repeating facts. Keep the Full Investment Memo sections for a requested deep dive unless the user specifies another structure.
 - Mark material missing evidence as "未验证/暂无可靠数据" or its equivalent in the answer's language and explain how it limits the conclusion. Omit irrelevant metrics or explain why an expected metric is inapplicable; do not fill a report with empty sections.
-- Keep facts, estimates, and judgment separated.
+- Keep facts, estimates, and judgment separated—and avoid polite "both-sides" hedging that obscures the actual call.
 - Cite material claims near the evidence and include dates for market data, financial periods, filings, and major news. A separate source list can supplement inline citations.
 - Use concise prose under each heading unless the user asks for a full report.
-- For substantive company research, show the operating findings that drive the conclusion and the main counterevidence. A compact output still needs the underlying investigation. State material source-access or disclosure gaps; do not present management assertions as independently verified operations.
+- For substantive company research, show the operating findings and—when material—the human/incentive/counterparty dynamics that drive the conclusion, alongside the strongest counterevidence. A compact output still needs the underlying investigation. State material source-access or disclosure gaps; do not present management assertions as independently verified operations.
 
 ## Stock Note
 
@@ -28,7 +28,7 @@ Default coverage, in order:
 9. Watch Items
 10. Sources
 
-Each topic can be brief. Integrate the philosophy gates into the business, valuation, and risk discussion when a separate block would repeat the same conclusions.
+Each topic can be brief. Integrate the philosophy gates—and any thesis-moving human/incentive or market-counterparty dynamics—into the business, valuation, and risk discussion rather than repeating the same points or adding filler sections when governance/incentives are neutral.
 
 The operating findings should explain why the business is performing as it is, with evidence on the drivers relevant to the thesis. A list of products or a paraphrase of revenue growth does not meet that purpose. Combine sections as needed to keep the note readable.
 
@@ -60,15 +60,15 @@ Required headings:
 4. Operating Model, Execution And Public-Evidence Findings
 5. Industry And Competitive Position
 6. Financial Analysis And Operating-To-Cash Bridge
-7. Investment Philosophy Gates
-8. Valuation And Evidence For Forecast Assumptions
+7. Investment Philosophy Gates, Governance & Human Dynamics
+8. Valuation, Implied Expectations And Evidence For Forecast Assumptions
 9. Peer Comparison
 10. News, Catalysts, And Market Narrative
 11. Counterevidence, Risks And Unresolved Inputs
 12. Watch Items
 13. Conclusion With Supported Valuation Range Or Explicit Limits
 
-Include research coverage and material inaccessible sources in the source log. Explain margin of safety only relative to a supported case; a scenario table does not by itself establish fair value.
+Include research coverage and material inaccessible sources in the source log. Explain margin of safety only relative to a supported case and note why the market counterparty is offering today's price; a scenario table does not by itself establish fair value. For high-stakes, high-controversy deep dives, a compact multi-actor stress test via `business-human-dynamics` may be integrated into Section 7 or 11 when it sharpens the crux.
 
 ## News-Aware Value Memo
 
@@ -114,7 +114,7 @@ Default coverage, in order:
 3. Permanent Impairment Risks
 4. Financial And Accounting Risks
 5. Business And Competitive Risks
-6. Management, Governance, And Capital Allocation
+6. Governance, Role Tensions, Incentives And Capital Allocation
 7. News Or Event Risks
 8. Balance Sheet And Liquidity
 9. Red Flags To Monitor

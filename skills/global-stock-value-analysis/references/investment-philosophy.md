@@ -33,15 +33,17 @@ Do not treat EBITDA or operating cash flow as owner earnings when maintenance ca
 
 ## Munger Gates
 
-Use inversion before the final conclusion:
+Use inversion and human-dynamics reasoning before the final conclusion (load sibling [business-human-dynamics](../../business-human-dynamics/SKILL.md) when organizational, agency, or market-counterparty forces are material):
 - What would make this investment fail permanently?
-- What incentives could make management behave against minority shareholders?
-- What accounting choices could make earnings look better than economics?
-- What competitive force could erode the moat faster than the model assumes?
-- What second-order effects could follow from regulation, technology change, or capital-cycle behavior?
-- What is the opportunity cost versus the best alternative on the watchlist?
+- Who are the live actors inside and around the company (e.g., founder vs. compliance-minded CFO, parent vs. minority, sales vs. product, fund managers vs. fund investors), and where do their payoff functions or fears diverge?
+- When the tide goes out (downturn, margin pressure, tight credit), whose personal constraint snaps first—and what self-preserving move could hurt minority shareholders?
+- What accounting choices or KPI definitions could make reported results look better than economics?
+- What competitive force or collective industry FOMO could erode the moat or capital returns faster than modeled?
+- What second-order effects could follow from regulation, technology change, reflexivity, or capital-cycle behavior?
+- Who is on the other side of today's price (forced/career-constrained seller vs. informed exit), and what is the opportunity cost versus the best alternative on the watchlist?
+- **Self-inversion**: Where might our own hero worship, commitment bias, or narrative comfort be distorting how we weight disconfirming evidence?
 
-Use a "too hard" label when the business cannot be understood with available data. Being uncertain is acceptable; pretending precision is not.
+Use a "too hard" label when the business or its decisive human/incentive crux cannot be bounded with available data. Being uncertain is acceptable; pretending precision is not.
 
 ## Duan Yongping Gates
 
@@ -49,9 +51,9 @@ Use "right business, right people, right price" as a compact final test:
 
 | Gate | What to examine | Pass signal | Fail signal |
 | --- | --- | --- | --- |
-| Right business | Business model, customer value, repeatability, long-term demand | Can keep earning good money over time | Fragile demand, weak differentiation, unclear cash flows |
-| Right people | Founder/management culture, integrity, capital allocation, treatment of stakeholders | Consistent words/actions, owner mindset, long-term culture | Promotional behavior, related-party abuse, short-term financial engineering |
-| Right price | Intrinsic value range, downside case, margin of safety | Attractive return even with conservative assumptions | Depends on perfect growth or multiple expansion |
+| Right business | Business model, customer value, repeatability, whether demand rides with or against human nature | Can keep earning good money over time without heroic assumptions | Fragile demand, weak differentiation, unclear cash flows, fights customer/channel incentives |
+| Right people | Incentive structure, accelerator-vs-brake health, revealed behavior under stress, capital allocation, stakeholder treatment | Aligned skin in the game, healthy internal checks, consistent words/actions under pressure | Promotional rhetoric, brake removal (CFO/auditor exits), related-party leakage, KPI gaming, chronic SBC masking |
+| Right price | Intrinsic value range, downside case, counterparty explanation, margin of safety | Attractive return under conservative assumptions with understandable mispricing | Depends on perfect growth, multiple expansion, or ignoring cash-to-minority leakage |
 
 Duan-style analysis should explicitly separate "cheap" from "understandable and valuable." A low multiple alone is not a margin of safety if the business quality or future cash flow is unclear.
 

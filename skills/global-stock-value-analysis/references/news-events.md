@@ -43,7 +43,8 @@ When the user asks for "today", "latest", "刚刚", "现在", or an event reacti
 4. Mark impact as positive, negative, mixed, or unclear.
 5. Mark durability as temporary, medium-term, or structural.
 6. Decide whether the investment thesis changes.
-7. Check whether any later announcement supersedes or corrects the item.
+7. Run a **position & timing check** on major announcements or narrative shifts: ask who is speaking (e.g., visionary CEO vs. compliance-minded CFO vs. sell-side vs. short seller) and whether timing coincides with lockup expiries, equity grant windows, refinancing/convertible resets, leadership transitions, or fund ranking periods. Distinguish role-driven caution or narrative management from true operating inflections.
+8. Check whether any later announcement supersedes or corrects the item.
 
 ## Earnings And Guidance
 
@@ -52,6 +53,7 @@ For earnings news:
 - identify one-off items and management adjustments
 - check whether cash flow supports earnings
 - note inventory, receivables, deferred revenue, backlog, and order trends when relevant
+- notice meaningful tone deltas between CEO optimism and CFO caveats—distinguish routine accelerator-vs-brake calibration from sudden metric omissions or genuine demand deterioration
 - separate a price reaction from the actual business update
 
 ## Macro And Policy News

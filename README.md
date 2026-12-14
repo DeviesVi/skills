@@ -7,7 +7,8 @@ This repository collects reusable skills for **Codex** and **Antigravity** acros
 | Skill | Platforms | Targets | What it does |
 | --- | --- | --- | --- |
 | [`arxiv2md`](skills/arxiv2md/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Converts arXiv papers into clean Markdown via the online arxiv2md.org REST API plus a stdlib Python cleanup pass. |
-| [`global-stock-value-analysis`](skills/global-stock-value-analysis/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Investigates company operations through public sources and connects the evidence to equity valuation across US, China A-share, HK, and global markets. |
+| [`global-stock-value-analysis`](skills/global-stock-value-analysis/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Investigates company operations, human/incentive dynamics, and intrinsic value of listed equities across US, China A-share, HK, and global markets. |
+| [`business-human-dynamics`](skills/business-human-dynamics/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Analyzes companies, organizations, markets, and financial products through real human incentives, role tensions, counterparty behavior, and optional multi-actor debate. |
 | [`codex-subagent`](skills/codex-subagent/SKILL.md) | macOS, Linux *(optional on Windows with `hc`)* | Antigravity | Dynamic model/reasoning/speed selection, lead-vs-worker workflow habits, and `hc` operational caveats for orchestrating interactive `codex` subagents. |
 
 ## Repository Layout
@@ -20,6 +21,10 @@ This repository collects reusable skills for **Codex** and **Antigravity** acros
 │   │   ├── SKILL.md
 │   │   ├── LICENSE
 │   │   └── scripts/
+│   ├── business-human-dynamics/
+│   │   ├── SKILL.md
+│   │   ├── agents/
+│   │   └── references/
 │   ├── codex-subagent/
 │   │   ├── SKILL.md
 │   │   ├── references/
@@ -110,7 +115,8 @@ Restart Codex or open a new Antigravity session after copying new skills so they
 
 - `codex-subagent` targets `antigravity` only so child `codex` workers do not read an orchestration skill intended for the upstream lead agent.
 - `arxiv2md` is intentionally trimmed to the skill instructions, stdlib cleanup script, and license. It uses the public arxiv2md.org API rather than vendoring the upstream service project.
-- `global-stock-value-analysis` routes from `SKILL.md` to focused references for operating research, asset/depreciation checks, and shareholder recovery. It is a research workflow helper, not personalized financial advice.
+- `global-stock-value-analysis` routes from `SKILL.md` to focused references for operating research, asset/depreciation checks, and shareholder recovery, and composes with `business-human-dynamics` when role tensions, incentives, or counterparty behavior materially affect a thesis. It is a research workflow helper, not personalized financial advice.
+- `business-human-dynamics` is standalone and works across listed companies, organizations, funds/financial products, and commercial events, with an optional multi-actor debate mode for disputed turning points.
 
 ## License
 
