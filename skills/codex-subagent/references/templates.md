@@ -1,9 +1,14 @@
 # Codex Subagent Prompt Templates & Checklists
 
 Adapt these templates freely to fit the task, chosen model/effort, and
-orchestration pattern. Replace bracketed placeholders and omit irrelevant lines
-before sending. Build multi-line briefs with a single-quoted heredoc (`<<'TASK'`)
-so shell expressions in the brief stay inert.
+orchestration pattern. Replace bracketed placeholders (including substituting
+your concrete `<lead-terminal-id>` from the lead's `$HC_TERMINAL_ID`) and omit
+irrelevant lines before sending. Pass multi-line briefs directly as a
+single-quoted literal (`'...'`) to `hc run` / `hc send`—avoid `brief=$(cat <<'TASK' ...)`
+or shell variable expansions so shell expressions stay inert, no temp file is
+needed, and `hc` commands remain prefix-matchable for permission allowlists.
+Avoid bare `'` inside single-quoted prompts (use `"..."`, `do not`, or `'\''`;
+only fall back to a brief file if the prompt is very large or quote-heavy).
 
 ---
 
@@ -14,8 +19,16 @@ verified delivery. Keep project conventions and output requirements; omit
 generic style boilerplate and mandatory experiment diaries.
 
 ```sh
-brief=$(cat <<'TASK'
-Deliver [outcome] for [audience or use case] in [workspace / branch].
+# Direct launch (preferred when passing -m / -c flags at startup):
+hc run --bg \
+  --name <worker-name> \
+  --cwd "<working-dir>" \
+  --label "task=<id>" --label "role=astra" -- \
+  codex --no-daemon \
+  -m gpt-6.3-astra \
+  -c model_reasoning_effort=<xhigh|max|persistent> \
+  -c service_tier=default \
+  'Deliver [outcome] for [audience or use case] in [workspace / branch].
 The original request is: [original request and essential context].
 Preserve [hard constraints / invariants / protected files]. You may change [permitted scope].
 
@@ -35,23 +48,10 @@ Limits & boundaries:
 - Do not spawn subagents (no recursive `hc` agent launches).
 - Flag decisions that require me, continue unaffected work, and ask before changing the requested deliverable.
 - Return the artifact, decisive evidence, and any unresolved limitation.
-TASK
-)
-# Direct launch (preferred when passing -m / -c flags at startup):
-hc run --bg \
-  --name <worker-name> \
-  --cwd "<working-dir>" \
-  --label "task=<id>" --label "role=astra" -- \
-  codex --no-daemon \
-  -m gpt-6.3-astra \
-  -c model_reasoning_effort=<xhigh|max|persistent> \
-  -c service_tier=default \
-  "$brief
-Report via: hc send $HC_TERMINAL_ID '<done|blocked> | <concise outcome & decisive evidence> | <artifact/log paths>'"
+- Report via: hc send <lead-terminal-id> "<done|blocked> | <concise outcome & decisive evidence> | <artifact/log paths>"'
 
-# Or, if sending into an already-idle session:
-# hc send --if idle <worker-name> "$brief
-# Report via: hc send $HC_TERMINAL_ID '<done|blocked> | <concise outcome & decisive evidence> | <artifact/log paths>'"
+# Or, if sending into an already-idle session, pass the same single-quoted
+# multi-line literal directly to: hc send --if idle <worker-name> '...'
 ```
 
 ---
@@ -81,7 +81,7 @@ Deliverables & Reporting:
 - Write full logs, metrics, and long analysis to: [log/report file path]
 - Keep code comments, outputs, and docs in [required language].
 - When done or concretely blocked (or if unexpected findings affect scope), report via:
-  hc send $HC_TERMINAL_ID "<done|blocked> | <concise changes & verified metrics> | log: <log/report file path>"
+  hc send <lead-terminal-id> "<done|blocked> | <concise changes & verified metrics> | log: <log/report file path>"
 ```
 
 ---
@@ -103,7 +103,7 @@ Constraints:
 Deliverables & Reporting:
 - Write detailed findings (grouped by severity: Blocker / Major / Minor / Open Questions) to: [findings file path]
 - Report when done or blocked via:
-  hc send $HC_TERMINAL_ID "<verdict> | <top findings summary> | log: <findings file path>"
+  hc send <lead-terminal-id> "<verdict> | <top findings summary> | log: <findings file path>"
 ```
 
 ---
@@ -146,7 +146,7 @@ Operating Loop:
 3. Preserve the strongest reproducible candidate (commit clean checkpoints); revert or branch away from regressions. Use a fast proxy for exploration if useful, then verify winners on the full workload.
 4. Record absolute results, deltas, trade-offs, and reproduction commands in [main-log.md path] (keep concise).
 5. After each meaningful milestone (or if stalled after 2–3 hypotheses), report concisely via:
-   hc send $HC_TERMINAL_ID "main | best=<score> (delta=<diff>) | latest=<1-line summary> | log: <main-log.md path>"
+   hc send <lead-terminal-id> "main | best=<score> (delta=<diff>) | latest=<1-line summary> | log: <main-log.md path>"
 ```
 
 ---
@@ -169,7 +169,7 @@ Moonshot Mandate (Think Out of the Box):
 Deliverables & Reporting:
 - Document each hypothesis, mechanism, failure mode, and verified score in [moonshot-log.md path].
 - Report after testing each major hypothesis or finding a breakthrough via:
-  hc send $HC_TERMINAL_ID "moonshot | best=<score> | idea=<1-line mechanism> | verdict=<breakthrough|promising|ruled-out> | log: <moonshot-log.md path>"
+  hc send <lead-terminal-id> "moonshot | best=<score> | idea=<1-line mechanism> | verdict=<breakthrough|promising|ruled-out> | log: <moonshot-log.md path>"
 ```
 
 ---
@@ -185,7 +185,7 @@ or `hc send <worker> ...` to inject decisive evidence mid-run.
 Counterexample / bottleneck update:
 - [Concrete failing case or measured bottleneck, e.g., "The current change helps small inputs, but the full run still spends 80% of its time rebuilding the index."]
 - Check that measurement / failure case. Can we [structural question or alternative]?
-- Keep the current best available and compare on the same workload, including [adversarial / invalidation cases]. Continue toward the original goal within the remaining budget, and report via `hc send $HC_TERMINAL_ID`.
+- Keep the current best available and compare on the same workload, including [adversarial / invalidation cases]. Continue toward the original goal within the remaining budget, and report via `hc send <lead-terminal-id>`.
 ```
 
 ### Cross-Pollinating a Discovery Between Workers
@@ -196,7 +196,7 @@ Cross-pollination update from [other worker]:
 - Key insight / diff summary: [what changed and why it worked]
 - Reference file/commit: [path or commit hash]
 
-Action: Evaluate integrating this mechanism into your current best line, verify against `[eval command]`, log the result in [log path], and report via `hc send $HC_TERMINAL_ID`.
+Action: Evaluate integrating this mechanism into your current best line, verify against `[eval command]`, log the result in [log path], and report via `hc send <lead-terminal-id>`.
 ```
 
 ### Redirecting Drift, Stalls, or Escalation
@@ -205,7 +205,7 @@ Action: Evaluate integrating this mechanism into your current best line, verify 
 Steering update:
 - Pause the current line ([brief reason: plateau / constraint drift / noisy gain]).
 - Pivot to: [specific new direction, representation check, or constraint reminder].
-- Verify protected/eval files are untouched (`git status`), run `[verification command]`, record findings in [log path], and report via `hc send $HC_TERMINAL_ID`.
+- Verify protected/eval files are untouched (`git status`), run `[verification command]`, record findings in [log path], and report via `hc send <lead-terminal-id>`.
 ```
 
 For monitoring runs, specify the source, condition to watch for, permitted

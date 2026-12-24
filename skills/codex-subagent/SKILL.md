@@ -207,16 +207,26 @@ Otherwise launch `codex` directly following these rules:
 4. **Always pass `--bg`, unique `--name`, explicit `--cwd`, and `--label` tags**
    (e.g., `--label task=<id> --label role=<role>`), and record the returned
    terminal address for later calls.
-5. **Pass the initial brief safely**:
-   - Build multi-line briefs with a **single-quoted heredoc (`<<'TASK'`)** so
-     shell expressions, `$VAR`, and backticks stay inert, then pass the brief
-     as the final positional argument to `codex` (expanding `$HC_TERMINAL_ID`
-     only in the report-back line). Do not send to a booting session without
-     waiting.
-   - If launching with an empty composer (e.g., to check startup state or
-     adjust `/model` first), run `hc wait <worker>` in its own call, inspect
-     `hc read <worker>`, then send once via
-     `hc send --if idle <worker> "$brief"`.
+5. **Pass the initial brief safely (and keep `hc` prefix-matchable)**:
+   - Avoid `brief=$(cat <<'TASK' ...)`, command substitution (`$(...)`,
+     backticks), heredocs, or shell variable expansion in `hc` commands—those
+     disable prefix-based auto-approval rules (e.g., `command(hc)`) and trigger
+     repeated approval prompts.
+   - Pass multi-line briefs directly as a **single-quoted literal (`'...'`)**
+     final argument to `codex` (or `hc send`): POSIX/zsh single quotes span
+     multiple lines and keep `$VAR`, backticks, `$(...)`, and `"..."` completely
+     inert without creating temporary files. Avoid bare `'` inside the prompt
+     (use `"..."` or `do not`, or escape as `'\''`). Only write a brief file
+     (e.g., `.codex-runs/<id>/brief-<role>.md`, kept untracked) as an optional
+     fallback when a prompt is very large or heavily single-quoted.
+   - Resolve your concrete `<lead-terminal-id>` once from the lead's
+     `$HC_TERMINAL_ID` (e.g., `printenv HC_TERMINAL_ID` if not already known in
+     context) and embed it literally in the report-back line—never pass literal
+     `$HC_TERMINAL_ID` to the worker, where it expands to the worker's own ID.
+   - Do not send to a booting session without waiting. If launching with an
+     empty composer (e.g., to check startup state or adjust `/model` first),
+     run `hc wait <worker>` in its own call, inspect `hc read <worker>`, then
+     send once via `hc send --if idle <worker> '<brief>'`.
    - For templates or ambiguous sends, verify `first_message.sent` and screen
      state (`hc get <worker>`, `hc read <worker>`) before ever retrying—never
      blindly resend.
@@ -244,17 +254,16 @@ Otherwise launch `codex` directly following these rules:
      required vs. stretch goal, earliest decisive assumption/idea to test,
      realistic failure case to break before finishing, and handoff deadline for
      timed runs), **"Do not spawn subagents"** (unless authorized), optional
-     log/artifact path for long outputs, and the report-back command:
-     `hc send $HC_TERMINAL_ID "<concise summary + verified evidence + artifact/log paths>"`.
+     log/artifact path for long outputs, and the report-back command using your
+     concrete `<lead-terminal-id>`:
+     `hc send <lead-terminal-id> "<concise summary + verified evidence + artifact/log paths>"`.
 
 ### Launch Template
 
+Launch `codex` directly with a single-quoted multi-line literal (no
+`brief=$(...)`, no temp file, no bare `'` inside the prompt):
+
 ```sh
-brief=$(cat <<'TASK'
-<self-contained brief: goal, scope, constraints, acceptance checks, limits>
-Do not spawn subagents.
-TASK
-)
 hc run --bg \
   --name <worker-name> \
   --cwd "<working-dir>" \
@@ -264,9 +273,13 @@ hc run --bg \
   -c model_reasoning_effort=<chosen-effort> \
   -c service_tier=default \
   [-s read-only] \
-  "$brief
-Write detailed output to <log-path> (if long) and report via: hc send $HC_TERMINAL_ID '<concise summary + verified evidence + artifact/log paths>'"
+  '<self-contained brief: goal, scope, constraints, acceptance checks, limits>
+Do not spawn subagents.
+Write detailed output to <log-path> (if long) and report via: hc send <lead-terminal-id> "<concise summary + verified evidence + artifact/log paths>"'
 ```
+
+*(Optional fallback: only if a brief is huge or heavily single-quoted, write it
+to `<brief-path>` and pass `'Read and execute the full task brief in <brief-path>.'`.)*
 
 Keep `-c service_tier=default` unless an explicit exception in Section 2
 (`fast` allowlist or explicit user-requested `ultrafast`) applies.
@@ -296,9 +309,11 @@ Keep `-c service_tier=default` unless an explicit exception in Section 2
   (`hc run --bg --rm --no-notify --name verify-<id> ...`) so you stay reachable.
 - **Steer, reuse, or interrupt cleanly**:
   - Keep related follow-ups in the **same session** via
-    `hc send --if idle <worker> "<concise steering prompt>"` (or
+    `hc send --if idle <worker> '<concise steering prompt>'` (or
     `hc send <worker> ...` to pass new evidence/corrections mid-turn; use
-    `--wait` for a single quick turn).
+    `--wait` for a single quick turn). Multi-line steering updates can be passed
+    directly inside single quotes `'...'` (avoid bare `'` or escape as `'\''`,
+    and avoid `$(...)`).
   - Stop an off-track turn without killing the session: `hc interrupt <worker>`,
     inspect with `hc read <worker>`, then steer.
   - **Act on a user's stop immediately**: Run `hc interrupt <worker>` and
