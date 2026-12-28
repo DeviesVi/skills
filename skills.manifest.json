@@ -84,11 +84,10 @@
         "antigravity"
       ],
       "requires": [
-        "hc (herdr-core)",
         "codex"
       ],
-      "notes": "Lead-agent orchestration skill for spawning and steering interactive codex workers via hc. Excluded from Codex's own skills directory to prevent recursive spawning. Primarily macOS/Linux; can be installed on Windows explicitly via --all-platforms or --os macos if running hc on Windows.",
-      "summary": "Dynamic model/reasoning/speed selection, workflow habits, and hc operational caveats for orchestrating interactive codex subagents."
+      "notes": "For the Antigravity lead agent. Use a Codex integration or the Codex CLI. Keep this skill out of the worker skill directory.",
+      "summary": "Choose model, reasoning effort and speed tier, coordinate Codex workers, and verify their results."
     }
   ]
 }

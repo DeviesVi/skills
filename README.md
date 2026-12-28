@@ -9,7 +9,7 @@ This repository collects reusable skills for **Codex** and **Antigravity** acros
 | [`arxiv2md`](skills/arxiv2md/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Converts arXiv papers into clean Markdown via the online arxiv2md.org REST API plus a stdlib Python cleanup pass. |
 | [`global-stock-value-analysis`](skills/global-stock-value-analysis/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Investigates company operations, human/incentive dynamics, and intrinsic value of listed equities across US, China A-share, HK, and global markets. |
 | [`business-human-dynamics`](skills/business-human-dynamics/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Analyzes companies, organizations, markets, and financial products through real human incentives, role tensions, counterparty behavior, and optional multi-actor debate. |
-| [`codex-subagent`](skills/codex-subagent/SKILL.md) | macOS, Linux *(optional on Windows with `hc`)* | Antigravity | Dynamic model/reasoning/speed selection, lead-vs-worker workflow habits, and `hc` operational caveats for orchestrating interactive `codex` subagents. |
+| [`codex-subagent`](skills/codex-subagent/SKILL.md) | macOS, Linux | Antigravity | Delegate work through a Codex integration or CLI, select model and effort, manage sessions and verify results. |
 
 ## Repository Layout
 

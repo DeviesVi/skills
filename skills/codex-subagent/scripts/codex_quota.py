@@ -264,7 +264,7 @@ def speed_guidance_for(pacing: str) -> str:
             "Default-first pacing: use default speed for nearly all launches (never "
             "auto-use fast on Astra models like gpt-6.3-astra, high+/persistent effort, "
             "concurrent/long-horizon/persistent/background/cluster-wait jobs, or merely "
-            "because lead calls hc wait); allow auto fast only for <=1 quick 1-2 turn "
+            "because the lead is waiting). Allow auto fast only for <=1 quick 1-2 turn "
             "interactive luna/sol (low/medium) task; ultrafast only on explicit user request."
         )
     return (
