@@ -85,6 +85,12 @@ Build the simplest model that captures the dominant economics. Examples include 
 
 Explain which operating observation supports each material assumption, what has to change from the current baseline, how long the change takes, and the uncertainty range. Reconcile the resulting revenue, margins, working capital, and reinvestment to reported segments and consolidated financials. Apply ownership and financing consistently before calling cash flow attributable to common shareholders.
 
+For nonfinancial issuers, show this reconciliation even in a short valuation when profit and cash diverge materially or existing capacity might support the price.
+
+1. Compare earnings attributable to parent shareholders, consolidated earnings, operating cash flow and cash capex for the same period. Reconcile consolidated profit to consolidated operating cash flow. For cumulative interim flows, use `trailing 12 months = prior fiscal year + current YTD − prior comparable YTD`. Use comparable restated periods, show what changed from the prior year and flag material ownership changes. Treat `(group operating cash flow − cash capex) / parent market cap` as a screening signal only.
+2. Attribute the gap and the change separately. Trace noncash charges, working capital, tax refunds, subsidies and capex timing. Stress the largest reversible items against a stated comparator, avoiding overlap. Restoring prior outlays is a sensitivity. Estimate sustaining costs independently from maintenance, overhaul and replacement evidence across the cycle. If data are limited, reverse-test how much recurring spending the price permits when the other inputs can be bounded.
+3. Use the checks below to move from group cash to recurring cash available to parent common equity, then assess actual distribution. Allocate each material subsidiary separately. Avoid applying a single ownership or net income ratio to group cash. If attribution is unavailable, identify the unresolved claims and estimate the shareholder cash required to justify the price under explicit return and horizon assumptions. Do not capitalize unallocated group cash as a perpetual shareholder payout.
+
 Important cash-flow checks:
 
 - Falling depreciation can raise accounting profit without increasing pre-tax operating cash flow by the same amount. In an indirect cash-flow bridge the lower addback offsets that profit change; consider actual cash-tax effects separately.

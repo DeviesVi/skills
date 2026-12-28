@@ -104,6 +104,13 @@ When sources disagree:
 - Recalculate simple ratios directly when possible: market cap, EV, P/E, P/B, FCF yield, dividend yield.
 - If a discrepancy remains material, show the range and state which source drives the conclusion.
 
+## Third-party ratings and valuation reports
+
+- Identify the instrument, analyst or quantitative source, and what the rating measures. Record the dates of the price, fair value, star thresholds, narrative and report separately. Use the historical price to explain the published rating. Label any current update separately.
+- Reproduce the stated decision rule when possible. Separate changes in price, estimated value, uncertainty and eligibility filters. Distinguish discount to value from upside to value. Match each explanation to its vintage.
+- Separate the provider's explicit attribution, factors eligible under the methodology and your hypotheses. A model input list cannot establish what drove a particular revision. Reconcile material vendor metrics with filings for each period used. Check events omitted from older commentary without assuming what the model incorporated.
+- Explain which independent evidence changes the investment case. Distinguish new operating evidence from a missed calculation using existing data. If revising a prior judgment, name the specific changed assumption or calculation. If the source is unavailable, bound the answer and request the specific report or dated details.
+
 ## P/E Percentile Data
 
 For valuation work or substantive stock reports where P/E is meaningful:

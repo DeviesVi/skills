@@ -2,6 +2,13 @@
 
 Identify the source of recovery for today's common shareholders. Use the matching analysis below for a single stock or for a screen. For both, use the same valuation date, currency, and common-equity perimeter for the numerator and market capitalization. Reconcile share classes, dilution, and subsidiary ownership where material. Use the skill's usual filing, price, and operating-evidence checks.
 
+## Choose the source of shareholder returns
+
+For a deep-value question, consider both realizable assets and cash from operating existing assets. A negative NCAV eliminates the net-current-asset argument only. Explain briefly which sources could support the price and which remain unverified.
+
+- **Continuing operations.** For an operating business, [test existing capacity](operating-research.md#connect-operations-to-earnings-and-shareholder-cash) at defensible utilization and pricing, including periodic renewals. Show how much depends on a cyclical rebound or growth investment. A no-growth perpetuity requires evidence that the business can fund replacements and stay competitive. Use the finite-life method below only for a supported end date or explicitly bounded scenario.
+- **Price thresholds.** Anchor a threshold in supported proceeds or earnings. Where asset realizations are uncertain, work back from market value and competing claims to the required sale proceeds, including time and costs where supportable. Avoid arbitrary P/B ladders.
+
 ## Proceeds from assets
 
 **Question.** If assets are realized under a plausible course of action, how much can ultimately reach common shareholders, per share and when?

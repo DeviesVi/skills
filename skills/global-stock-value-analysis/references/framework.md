@@ -50,7 +50,7 @@ Risk and red flags:
 
 ## Scoring Rubric
 
-Use a 0-5 score for each category when the user wants ranking or screening:
+Use the following 0-5 rubric for general quality-oriented rankings. For explicit deep-value screens, rank by [shareholder recovery](shareholder-recovery.md#mixed-cases-and-screens), timing and downside, or sustainable shareholder cash yield for ongoing operations. Report unresolved claims separately. Keep governance and solvency checks.
 
 | Category | Weight | What 5 means |
 | --- | ---: | --- |

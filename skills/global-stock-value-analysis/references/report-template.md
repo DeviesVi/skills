@@ -23,10 +23,12 @@ Default coverage, in order:
 4. Financial Results And Their Operating Drivers
 5. Recent News That Matters
 6. Buffett/Munger/Duan Gates
-7. Valuation View With P/E Percentile
+7. Valuation Based on the Best-Supported Measure, With P/E Percentile When Meaningful
 8. Main Risks
 9. Watch Items
 10. Sources
+
+Where earnings and cash imply different judgments, include the [cash reconciliation](operating-research.md#connect-operations-to-earnings-and-shareholder-cash) and the assumption that decides between them.
 
 Each topic can be brief. Integrate the philosophy gates—and any thesis-moving human/incentive or market-counterparty dynamics—into the business, valuation, and risk discussion rather than repeating the same points or adding filler sections when governance/incentives are neutral.
 
@@ -96,7 +98,7 @@ Default coverage, in order:
 3. Current Market Implied Expectations
 4. Operating Evidence And Feasibility Of Forecast Assumptions
 5. Normalized Earnings Or Owner Earnings With A Reconciled Bridge
-6. Multiple-Based Valuation And P/E Percentile
+6. Relevant Multiples And P/E Percentile When Meaningful
 7. DCF Or FCF Yield Check
 8. Margin Of Safety
 9. Sensitivity And Single-Year Versus Sustainable Outcomes
