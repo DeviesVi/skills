@@ -1,8 +1,8 @@
 interface:
   display_name: "Global Stock Value Analysis"
-  short_description: "Public-source operating research, human/incentive dynamics, and equity valuation."
+  short_description: "Discover durable businesses and test shareholder value."
   brand_color: "#2563EB"
-  default_prompt: "Use $global-stock-value-analysis to test the decisive operating, human-dynamics, and valuation hypotheses for the requested companies from primary public evidence, and deliver an evidence-weighted value-investing judgment matched to my question."
+  default_prompt: "Use $global-stock-value-analysis to assess the requested stocks or find candidates, testing business quality, incentives and price separately against public evidence."
 
 policy:
   allow_implicit_invocation: true

@@ -7,7 +7,7 @@ This repository collects reusable skills for **Codex** and **Antigravity** acros
 | Skill | Platforms | Targets | What it does |
 | --- | --- | --- | --- |
 | [`arxiv2md`](skills/arxiv2md/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Converts arXiv papers into clean Markdown via the online arxiv2md.org REST API plus a stdlib Python cleanup pass. |
-| [`global-stock-value-analysis`](skills/global-stock-value-analysis/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Investigates company operations, human/incentive dynamics, and intrinsic value of listed equities across US, China A-share, HK, and global markets. |
+| [`global-stock-value-analysis`](skills/global-stock-value-analysis/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Screens for listed businesses and investigates operations, incentives, and intrinsic value across US, China A-share, HK, and global markets. |
 | [`business-human-dynamics`](skills/business-human-dynamics/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Analyzes companies, organizations, markets, and financial products through real human incentives, role tensions, counterparty behavior, and optional multi-actor debate. |
 | [`codex-subagent`](skills/codex-subagent/SKILL.md) | macOS, Linux | Antigravity | Delegate work through a Codex integration or CLI, select model and effort, manage sessions and verify results. |
 
@@ -32,6 +32,7 @@ This repository collects reusable skills for **Codex** and **Antigravity** acros
 │   └── global-stock-value-analysis/
 │       ├── SKILL.md
 │       ├── agents/
+│       ├── scripts/
 │       └── references/
 ├── scripts/
 │   ├── sync.py                       # Cross-platform stdlib Python 3 sync tool

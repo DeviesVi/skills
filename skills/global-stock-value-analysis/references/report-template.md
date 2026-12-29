@@ -145,11 +145,11 @@ End with: "more attractive for value", "higher quality but priced accordingly", 
 
 ## Screening Output
 
-State the market/universe, as-of date, filters, and material data-coverage limits. Distinguish a complete screen from a shortlist assembled from partially available data.
+Follow [screening](screening.md). State the mandate, as-of date, sources, universe construction, exclusions and coverage gaps. Show how each narrowing decision was made. Reconcile securities to unique issuers and give coverage by market and material business group. Distinguish quote-only, provisional hypotheses, operating checks and valuation work. Include important omissions, changed views on prior names and the strongest alternative outside the initial shortlist.
 
-| Security and market | Relevant metrics and periods | Why it qualifies | Main risk | Source |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| Security and market | Operating evidence and period | Ownership case | Price or unresolved assumption | Main risk / next check | Source |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
 
 Explain the ranking or scoring method when used, and identify which candidates need deeper diligence. Do not imply that omitted securities failed filters when their data was unavailable.
 

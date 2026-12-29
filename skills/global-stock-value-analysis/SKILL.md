@@ -1,6 +1,6 @@
 ---
 name: global-stock-value-analysis
-description: Research business operations, human/incentive dynamics, and intrinsic value of listed equities across US, China A-share, HK, and global markets using public evidence. Use for stock analysis, operating due diligence, screening, comparison, valuation, deep value (烟蒂), reviewing stock ratings, governance/risk review, and thesis-relevant news.
+description: Research business operations, human/incentive dynamics, and intrinsic value of listed equities across US, China A-share, HK, and global markets using public evidence. Use for stock analysis, operating due diligence, cross-market stock discovery and screening (选股、重筛、观察名单), comparison, valuation, deep value (烟蒂), reviewing stock ratings, governance/risk review, and thesis-relevant news.
 ---
 
 # Global Stock Value Analysis
@@ -28,13 +28,15 @@ Read only the references needed for the question; reuse verified context rather 
 | Company news, earnings, catalysts / 最近发生什么 | News-Aware Value Memo | Report templates and [news and events](references/news-events.md) |
 | Downside, accounting, governance / 风险、暴雷、治理 | Risk Review | Report templates, framework risk checks, and sibling `business-human-dynamics` for role/incentive/agency stress tests |
 | Peer comparison / 对比 | Comparison Output | Report templates, operating research, and comparable framework metrics |
-| Screening / 筛选 | Screening Output | Report templates and framework; state universe, filters, and coverage limits |
+| Stock discovery, screening, watchlist refresh / 选股、筛选、重筛 | Screening Output | [Screening workflow](references/screening.md), [report templates](references/report-template.md#screening-output), relevant framework checks |
 | Focused follow-up, single metric, or explicit short answer | Direct answer | Only the reference needed for that question |
 
 - **Current quotes, filings, valuation history, cross-market normalization**: use [market data](references/market-data.md).
 - **Owner earnings, moat durability, Buffett/Munger/Duan gates**: use [investment philosophy](references/investment-philosophy.md).
 - **Asset-backed or finite-life cash recovery**: use [shareholder recovery](references/shareholder-recovery.md).
 - **Human, organizational & counterparty dynamics (cross-skill bridge)**: When internal role tensions (e.g., aggressive founder vs. compliance-minded CFO), principal-agent misalignment, buyer/decider/user dynamics, industry FOMO arms races, rhetoric/timing anomalies, or institutional counterparty constraints materially affect the thesis, compose with sibling skill [business-human-dynamics](../business-human-dynamics/SKILL.md) (including its multi-actor adversarial sandbox for high-stakes, high-controversy inflection points). Always transmit those findings back into moat durability, owner earnings / cash-to-minority leakage, counterparty mispricing attribution, and margin of safety rather than leaving them as an isolated commentary block.
+
+For **broad discovery or repeat screens**, apply the [screening workflow](references/screening.md) before narrowing the list. Look for business mechanisms across the universe, reconcile earlier research, and independently assess durable ownership quality and price. Audit omissions against the starting universe before reporting. Use the [coverage checker](scripts/audit_screen.py) for large tabular runs when available. Keep user-specified quantitative filters or recovery mandates intact.
 
 ## Hypothesis-Driven Research & Evidence Discipline
 

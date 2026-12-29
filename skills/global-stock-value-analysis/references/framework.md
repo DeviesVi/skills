@@ -50,6 +50,8 @@ Risk and red flags:
 
 ## Scoring Rubric
 
+Apply [discovery and omission checks](screening.md) before comparing researched candidates. A composite score can obscure an outstanding business at a demanding price. Preserve separate judgments and keep unexamined inputs unknown.
+
 Use the following 0-5 rubric for general quality-oriented rankings. For explicit deep-value screens, rank by [shareholder recovery](shareholder-recovery.md#mixed-cases-and-screens), timing and downside, or sustainable shareholder cash yield for ongoing operations. Report unresolved claims separately. Keep governance and solvency checks.
 
 | Category | Weight | What 5 means |

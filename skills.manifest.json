@@ -56,7 +56,7 @@
         "antigravity"
       ],
       "requires": [],
-      "summary": "Investigate company operations, human/incentive dynamics, and intrinsic value of listed equities across US, China A-share, HK, and global markets."
+      "summary": "Screen for listed businesses and investigate operations, incentives, and intrinsic value across US, China A-share, HK, and global markets."
     },
     {
       "name": "business-human-dynamics",
