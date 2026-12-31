@@ -1,6 +1,6 @@
 ---
 name: global-stock-value-analysis
-description: Research business operations, human/incentive dynamics, and intrinsic value of listed equities across US, China A-share, HK, and global markets using public evidence. Use for stock analysis, operating due diligence, cross-market stock discovery and screening (选股、重筛、观察名单), comparison, valuation, deep value (烟蒂), reviewing stock ratings, governance/risk review, and thesis-relevant news.
+description: Research business operations, human/incentive dynamics, and intrinsic value of listed equities across US, China A-share, HK, and global markets using public evidence. Use for stock analysis, operating due diligence, issuer-by-issuer business selection before valuation (选股、逐家看生意、广筛、重筛、观察名单), comparison, valuation, deep value (烟蒂), reviewing stock ratings, governance/risk review, and thesis-relevant news.
 ---
 
 # Global Stock Value Analysis
@@ -28,7 +28,7 @@ Read only the references needed for the question; reuse verified context rather 
 | Company news, earnings, catalysts / 最近发生什么 | News-Aware Value Memo | Report templates and [news and events](references/news-events.md) |
 | Downside, accounting, governance / 风险、暴雷、治理 | Risk Review | Report templates, framework risk checks, and sibling `business-human-dynamics` for role/incentive/agency stress tests |
 | Peer comparison / 对比 | Comparison Output | Report templates, operating research, and comparable framework metrics |
-| Stock discovery, screening, watchlist refresh / 选股、筛选、重筛 | Screening Output | [Screening workflow](references/screening.md), [report templates](references/report-template.md#screening-output), relevant framework checks |
+| Stock discovery, screening, watchlist refresh / 选股、逐家看生意、重筛 | Business decisions first, then focused diligence | [Screening workflow](references/screening.md), [investment philosophy](references/investment-philosophy.md), [screening output](references/report-template.md#screening-output) |
 | Focused follow-up, single metric, or explicit short answer | Direct answer | Only the reference needed for that question |
 
 - **Current quotes, filings, valuation history, cross-market normalization**: use [market data](references/market-data.md).
@@ -36,11 +36,15 @@ Read only the references needed for the question; reuse verified context rather 
 - **Asset-backed or finite-life cash recovery**: use [shareholder recovery](references/shareholder-recovery.md).
 - **Human, organizational & counterparty dynamics (cross-skill bridge)**: When internal role tensions (e.g., aggressive founder vs. compliance-minded CFO), principal-agent misalignment, buyer/decider/user dynamics, industry FOMO arms races, rhetoric/timing anomalies, or institutional counterparty constraints materially affect the thesis, compose with sibling skill [business-human-dynamics](../business-human-dynamics/SKILL.md) (including its multi-actor adversarial sandbox for high-stakes, high-controversy inflection points). Always transmit those findings back into moat durability, owner earnings / cash-to-minority leakage, counterparty mispricing attribution, and margin of safety rather than leaving them as an isolated commentary block.
 
-For **broad discovery or repeat screens**, apply the [screening workflow](references/screening.md) before narrowing the list. Look for business mechanisms across the universe, reconcile earlier research, and independently assess durable ownership quality and price. Audit omissions against the starting universe before reporting. Use the [coverage checker](scripts/audit_screen.py) for large tabular runs when available. Keep user-specified quantitative filters or recovery mandates intact.
+## Selecting companies for research
+
+For discovery, repeat screening or continuing a list, follow the [issuer-by-issuer workflow](references/screening.md). The agent reads each issuer's actual business and makes a written ownership judgment before opening a price table, financial screen or old ranking. Ask who pays for what, why the next purchase stays here, what it costs to defend the business and who captures the surplus. Give a concrete reason to investigate, pass or defer. Missing evidence stays unresolved.
+
+No scripts, keyword matches, formulas, scores, quotas or samples may choose, skip, rank or label businesses. Tools can retrieve and display materials, reconcile identities, record progress and later compute financials. Use the [reading log](references/screening-tools.md) to resume long lists. Freeze the business decisions for the declared scope before deep work. Keep prior notes, asset recovery and a user-requested numerical query distinct. An explicit pause survives maintenance of this skill, its tools or the archive.
 
 ## Hypothesis-Driven Research & Evidence Discipline
 
-Use a **hypothesis-driven, parallel research workflow** rather than marching mechanically through a generic checklist:
+For single-company work and the in-depth stage after business selection, use a hypothesis-driven workflow. During initial discovery, defer the financial and price work below.
 1. Form 2-4 falsifiable hypotheses about the **crux** that actually decides this investment (operating engine, competitive durability, human/capital-allocation risk, and what today's price implies).
 2. Retrieve independent evidence streams in parallel when tools permit: primary filings and market quotes, operating evidence from products/customers/suppliers/competitors/regulators/projects ([operating research](references/operating-research.md)), and ownership/incentive/governance disclosures.
 3. Explicitly hunt for **counterevidence** and later updates to past plans. Stop when decisive questions are supported or cleanly bounded and further retrieval will mostly echo existing origins.

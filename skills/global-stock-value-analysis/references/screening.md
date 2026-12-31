@@ -1,37 +1,45 @@
-# Finding businesses and checking omissions
+# Read each business as a prospective owner
 
-Use for discovery, watchlist refreshes and repeat screens. A company-specific follow-up can go directly to its evidence. Respect a defined universe, explicit filters and as-of dates. A purely quantitative request can finish with verified filter results. For [recovery screens](shareholder-recovery.md#mixed-cases-and-screens), use a realizable recovery mechanism and impediments to payment in place of a compounding thesis.
+Use this for discovery, a new pass over a watchlist or continuing an unfinished list. Read [investment philosophy](investment-philosophy.md) first. A first pass spends time understanding the transaction. The more expensive work of checking the thesis and valuing the shares follows selection.
 
-## Establish the comparison set
+## Set the scope without choosing winners
 
-- Save the starting list independently of the results. Describe its sources and biases. Start with listings, indices, relevant suppliers or peers where accessible. For a curated sample, name major blind spots and look beyond familiar holdings. Keep exclusions with reasons, dates and missing data. Use stable issuer keys across listings, distinct security keys for prices and currencies, and separate share classes where rights differ.
-- For repeat work, look for relevant watchlists, earlier research, price deferrals and unresolved leads in the available conversation or supplied workspace. Reconcile each with the new scope, including omissions, renames and delistings. Carry forward the earlier thesis, decisive question or valuation trigger, and what changed or remains unverified. Distinguish earlier research from a prior quote list. If history is unavailable, say so. Keep out-of-scope names separate. Historical interest confers no ranking preference.
-- Run a fresh discovery pass before comparing it with prior picks. Record whether each name surfaced independently or only via reconciliation. Look for at least one credible alternative to the emerging shortlist.
+- Start with the user's explicit list or the independently sourced listings for the requested markets. Preserve the date, scope, instrument exclusions and original order. Record all share classes against a stable issuer identity. Read a shared business once. Preserve each security for later checks on rights, currency and pricing. Flag uncertain mappings.
+- Work through the source in order, including unfamiliar and unattractive issuers. A batch is a contiguous place to pause, with no target for how many companies advance. Keep every unread name. Resume from the recorded position, never from a previous ranking or a list of names left after an old quantitative filter. A user can narrow the universe, specify an order or request an explicit subset.
+- Keep quotes, multiples, financial rankings, prior favorites and automated labels out of the first reading. If supplied together, set them aside. Disclose material prior exposure. Never claim a blind test of familiar cases. A price change alone cannot alter an ownership decision.
+- Code may enumerate, deduplicate confirmed identities, fetch and display issuer materials, locate passages inside the current document and check the log. Never have code decide what deserves reading or research. Do not preselect with ratios, losses, inferred business types, text matches, vector similarity, scores, market or industry quotas, random draws or templated conclusions. A numerical list requested explicitly can be delivered as such. Keep any subsequent qualitative selection separate.
 
-## Discover before narrowing
+## Read one issuer, then write its judgment
 
-1. Map how customers buy, who chooses, who pays and who bears failure costs. Search across industry labels for recurring economic mechanisms. Examples include mandatory workflows with costly migration, installed equipment with repeat consumables, route density, a trusted specification, scale purchasing shared with customers, or a distribution network with productive partners. Ask who keeps the savings and what could let another party take them. Include local analogues and less visible suppliers.
-2. Give every in-scope issuer a first pass appropriate to the mandate. A product description can generate a hypothesis. Pair the proposed mechanism with a discriminating check such as renewal economics after repricing, same-store returns after expansion, incremental capital per new customer or cash retained after replacement spending. Mark inference and shared group assumptions. A ticker, sector label or multiple alone counts only as inventory. Preserve missing or inconclusive rows.
-3. Build the research queue from those operating leads **and** independent price or change signals. Describe the actual selection rule and tie-breaks before final ranking. Include durable but optically expensive candidates, temporarily depressed cash generators, and possible traps as relevant. Follow the best leads across requested markets and material mechanisms. Investigate sparse groups before closing. Avoid forced winners, mechanical sector quotas and a hidden list of preferred symbols.
-4. Check the decisive claim against a dated operating fact and a credible failure mode. Compare a substitute or overlooked peer on the same economics. For stronger conclusions apply [operating research](operating-research.md) and [investment philosophy](investment-philosophy.md), including incentives and capital allocation. Test the strongest adverse evidence. If resources limit depth, identify the untouched remainder and what could change priority. Do not claim those companies failed.
+Open an issuer-specific source and read the relevant passages in context. Prefer current filings, product and segment disclosures, contract terms, a customer tender or evidence of use. Verify identity, date and the activity that actually matters to earnings. If a summary is suspect, find a better source. Save document, date and page, section or link. Downloading files, reading search snippets or generating a research question does not count.
 
-## Reach two decisions
+Reconstruct a real transaction in plain language. Use the following as lenses, with the depth needed to support the decision.
 
-- **Would I want the business?** Identify who repeatedly pays, why alternatives lose, the cash cost to defend the position, and what would break the case. Distinguish an attractive business awaiting price from an unverified lead.
-- **What would I pay?** Follow [market data](market-data.md) and [valuation discipline](framework.md#valuation-discipline). Relate normalized distributable cash to today's price and test implied growth against the same operating evidence. Account for acquisitions needed for growth and avoid counting buybacks twice. Show the assumption or price that would change the decision. A price signal without these checks stays provisional. Evidence about one listing can inform business quality for another, but price conclusions need their own basis.
-- Report durable ownership candidates separately from current price opportunities. The latter can be empty. For a refresh, explain additions, removals, unresolved prior names and material changes. Provide a reusable, dated decision record for large screens. Keep research data in the user's working area, outside the installed skill.
+1. **What am I buying?** Name the material product, user, selector and payer. What problem or loss makes spending worthwhile? How does this company charge? For a group, identify the economic engine and what the other divisions consume.
+2. **Why would the next order come back here?** Follow an actual renewal, replacement, reorder or repeat project. Compare a credible alternative, including doing it in-house or doing nothing. Distinguish repeat demand for a category from attachment to this supplier. Ask what happens at a price increase or a new procurement cycle.
+3. **What stays with the owner?** Consider competitive behavior, channel or buyer power, maintenance, people, working capital and new investment needed to stand still or grow. Look for observable decisions about customers, employees, pricing or capital under pressure. Mark unknown culture or management behavior as unknown.
+4. **Would I want to own this business if trading stopped for years?** State the strongest reason against the initial impression and what would reverse it. Ask how a competitor or powerful counterparty could take the economics away. Separate temporary trouble from a structurally poor bargain. Do not mistake a falling quote or an appealing industry for an answer.
 
-## Audit before reporting
+A clear rejection can take one or two concrete sentences. A favored business needs positive evidence of a persistent advantage, a plausible route to surplus for owners, a credible failure mode and a specific next check. Distinguish evidence from inference. If the explanation still fits any competitor after changing the name, revisit the source or defer.
 
-Reconcile the input to all stages and exclusions. Show both issuer and security counts when they differ. Inspect thin or untouched markets and business groups, including ones with a single familiar pick. Challenge the cutoff with a plausible omitted company, an unfamiliar peer, and a prior deferral when available. Test whether a different price would change only the valuation judgment if operations were unchanged. Check that research depth follows evidence rather than membership in the output list. Repair avoidable gaps, then label unresolved gaps clearly in the [output](report-template.md#screening-output).
+## Record the decision before moving on
 
-For tabular runs, use the included read-only [checker](../scripts/audit_screen.py) or equivalent reconciliation. Run from the skill directory with UTF-8 CSVs. Extra columns can carry display names, dates, links, prices and narrative detail.
+The agent writes the judgment. Use natural language or the [reading log](screening-tools.md). No minimum number of selections.
 
-```sh
-uv run python scripts/audit_screen.py universe.csv decisions.csv --prior prior.csv
-```
+| Decision | Reason and consequence |
+|---|---|
+| 深入 · deepen | I can explain why this issuer could retain the customer and the economics. Specify the hardest claim to prove next. |
+| 暂放 · pass | A concrete structural obstacle makes ownership unattractive. Name what would have to change. A weak quarter alone is insufficient. |
+| 待证 · uncertain | The business is understood in part, but a decisive claim remains unverified or outside competence. Identify the missing fact. |
+| 缺资料 · missing | Materials were inaccessible, contradictory on identity or unrelated. Record the attempted source and remedy. Keep it separate from completed readings. |
+| 专项 · special | A separate, identifiable recovery, finite right or event warrants attention. Name the mechanism, beneficiary and obstacle. Keep it out of the durable-business list. |
 
-- Universe headers are `security,issuer,market,group`. Keep one row per security. The group is a discovery lens.
-- Decisions contain `security,stage,reason`. Use `excluded` for a scope exclusion, `inventory` for untouched, `lead` for a hypothesis, `checked` for operating evidence, or `valued` for tested pricing. Each lead or deeper row supplies `mechanism,test`. Checked and valued rows add `evidence,quality`. Valued rows add `price_view,valuation_basis`. Use substantive evidence and dated references. Keep provisional pricing in a separate field. Record the actual reason for each disposition.
-- Optional prior CSV has an `issuer` column. Record a `prior_update` on a corresponding decision, including excluded rows for previous names outside scope. Match aliases before running.
-- Nonzero exit indicates missing or inconsistent records. Investigate warnings about untouched coverage even on success. The checker tests bookkeeping only. Read the evidence and challenge the decisions separately.
+Examples of evidence traps include a listing venue appearing in a financing notice, “non-recurring” in an accounting reconciliation, a proposed subscription pilot, a fee containing the characters for renewal, or a provider profile describing the wrong company. Verify the whole sentence and the actual transaction. Adding more keywords cannot validate the business.
+
+## Finish the pass before investigating the choices
+
+Save dated first-pass reasons for the defined universe, including sources and gaps. If interrupted, save the position and stop. A progress update or an arbitrary batch boundary does not authorize switching to deep research while the requested first pass remains unfinished. Respect an explicit request to investigate a named company or a completed subset sooner. On a pause, keep work paused until the user resumes it.
+
+Then compare the written cases on the same ownership questions. Explain the most consequential differences without a numerical ranking. Reconcile old analyses, changed listings, prior omissions and surprising exclusions. Preserve the original judgment and append the evidence behind any change. A previous favorite needs the same business case as anyone else.
+
+For selected businesses, first attack the key claim with [operating evidence](operating-research.md) from the company and independent customers, competitors, regulators or suppliers. Test actual behavior, reinvestment, culture, incentives, dilution, governance and what reaches ordinary shareholders. Use the [human dynamics guide](../../business-human-dynamics/SKILL.md) when relevant. If the thesis fails, record why. For surviving cases estimate sustainable owner earnings, then open current market data and [test value](framework.md) and downside. Use [shareholder recovery](shareholder-recovery.md) for separate asset cases. Keep excellent but expensive businesses visible. Report the [real depth achieved](report-template.md#screening-output).

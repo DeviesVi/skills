@@ -145,12 +145,6 @@ End with: "more attractive for value", "higher quality but priced accordingly", 
 
 ## Screening Output
 
-Follow [screening](screening.md). State the mandate, as-of date, sources, universe construction, exclusions and coverage gaps. Show how each narrowing decision was made. Reconcile securities to unique issuers and give coverage by market and material business group. Distinguish quote-only, provisional hypotheses, operating checks and valuation work. Include important omissions, changed views on prior names and the strongest alternative outside the initial shortlist.
+Use the [business reading workflow](screening.md). Start with the businesses worth further work and the reason to own each through a difficult year. An empty list is valid. Show a concrete operating fact and locator, the strongest reason the thesis could be wrong and the next decisive check. Separate unresolved evidence, passes and special situations. Preserve a traceable reason for every disposition in the ledger. An initial decision carries no price verdict.
 
-| Security and market | Operating evidence and period | Ownership case | Price or unresolved assumption | Main risk / next check | Source |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |
-
-Explain the ranking or scoring method when used, and identify which candidates need deeper diligence. Do not imply that omitted securities failed filters when their data was unavailable.
-
-State whether each shortlisted candidate received operating due diligence or only a quantitative screen. Do not present a financial screen as completed company research.
+State the exact scope, snapshot, listings and unique issuers. Distinguish businesses actually read, source gaps and untouched issuers. Report partial batches as partial, with the resume point. List subsequent operating checks and valuations separately. Explain any change after revisiting prior research. For a price conclusion give the date, assumptions, contrary evidence, safety margin and the condition that changes it. Limit claims to the scope examined.

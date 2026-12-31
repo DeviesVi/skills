@@ -1,8 +1,8 @@
 interface:
   display_name: "Global Stock Value Analysis"
-  short_description: "Discover durable businesses and test shareholder value."
+  short_description: "Read businesses one by one before testing value."
   brand_color: "#2563EB"
-  default_prompt: "Use $global-stock-value-analysis to assess the requested stocks or find candidates, testing business quality, incentives and price separately against public evidence."
+  default_prompt: "Use $global-stock-value-analysis to read each company’s business, judge which deserve deeper research as an owner, then investigate the selected companies and test price separately."
 
 policy:
   allow_implicit_invocation: true
