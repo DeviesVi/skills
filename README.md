@@ -7,7 +7,7 @@ This repository collects reusable skills for **Codex** and **Antigravity** acros
 | Skill | Platforms | Targets | What it does |
 | --- | --- | --- | --- |
 | [`arxiv2md`](skills/arxiv2md/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Converts arXiv papers into clean Markdown via the online arxiv2md.org REST API plus a stdlib Python cleanup pass. |
-| [`global-stock-value-analysis`](skills/global-stock-value-analysis/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Reads each business as a prospective owner before focused diligence and valuation across US, mainland China, HK and global markets. |
+| [`global-stock-value-analysis`](skills/global-stock-value-analysis/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Two isolated submodules for US, mainland China, HK, and global equities: business-first stock screening/watchlist refresh, and deep operating research, shareholder recovery, and valuation. |
 | [`business-human-dynamics`](skills/business-human-dynamics/SKILL.md) | macOS, Linux, Windows | Codex, Antigravity | Analyzes companies, organizations, markets, and financial products through real human incentives, role tensions, counterparty behavior, and optional multi-actor debate. |
 | [`codex-subagent`](skills/codex-subagent/SKILL.md) | macOS, Linux | Antigravity | Delegate work through a Codex integration or CLI, select model and effort, manage sessions and verify results. |
 
@@ -34,6 +34,8 @@ This repository collects reusable skills for **Codex** and **Antigravity** acros
 │       ├── agents/
 │       ├── scripts/
 │       └── references/
+│           ├── screening/
+│           └── research/
 ├── scripts/
 │   ├── sync.py                       # Cross-platform stdlib Python 3 sync tool
 │   ├── sync.sh                       # Thin macOS / Linux wrapper
@@ -116,7 +118,7 @@ Restart Codex or open a new Antigravity session after copying new skills so they
 
 - `codex-subagent` targets `antigravity` only so child `codex` workers do not read an orchestration skill intended for the upstream lead agent.
 - `arxiv2md` is intentionally trimmed to the skill instructions, stdlib cleanup script, and license. It uses the public arxiv2md.org API rather than vendoring the upstream service project.
-- `global-stock-value-analysis` separates issuer discovery from valuation. The agent [reads each business](skills/global-stock-value-analysis/references/screening.md) and records a reasoned decision before deep work. The [reading log](skills/global-stock-value-analysis/references/screening-tools.md) tracks coverage and interruptions without assigning investment judgments. Use the operating research, shareholder recovery and human incentives references for deeper work.
+- `global-stock-value-analysis` uses a thin router with two isolated submodules: [screening](skills/global-stock-value-analysis/references/screening/workflow.md) (with [reading-log bookkeeping](skills/global-stock-value-analysis/references/screening/reading-log.md), standalone `scripts/reading_log.py`, and price-free pool builder `scripts/quality_pool.py`) keeps discovery free of valuation anchoring, while [research](skills/global-stock-value-analysis/references/research/workflow.md) handles operating diligence, shareholder recovery, valuation, news, and risk reviews.
 - `business-human-dynamics` is standalone and works across listed companies, organizations, funds/financial products, and commercial events, with an optional multi-actor debate mode for disputed turning points.
 
 ## License

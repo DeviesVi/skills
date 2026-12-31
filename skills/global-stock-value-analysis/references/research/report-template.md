@@ -145,6 +145,4 @@ End with: "more attractive for value", "higher quality but priced accordingly", 
 
 ## Screening Output
 
-Use the [business reading workflow](screening.md). Start with the businesses worth further work and the reason to own each through a difficult year. An empty list is valid. Show a concrete operating fact and locator, the strongest reason the thesis could be wrong and the next decisive check. Separate unresolved evidence, passes and special situations. Preserve a traceable reason for every disposition in the ledger. An initial decision carries no price verdict.
-
-State the exact scope, snapshot, listings and unique issuers. Distinguish businesses actually read, source gaps and untouched issuers. Report partial batches as partial, with the resume point. List subsequent operating checks and valuations separately. Explain any change after revisiting prior research. For a price conclusion give the date, assumptions, contrary evidence, safety margin and the condition that changes it. Limit claims to the scope examined.
+Screening outputs live inside the isolated screening submodule—see [Screening Output](../screening/workflow.md#screening-output) so first-pass business discovery stays free of valuation templates.

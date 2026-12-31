@@ -1,8 +1,8 @@
 interface:
   display_name: "Global Stock Value Analysis"
-  short_description: "Read businesses one by one before testing value."
+  short_description: "Screen businesses as an owner and research listed stocks' operations, incentives, and intrinsic value."
   brand_color: "#2563EB"
-  default_prompt: "Use $global-stock-value-analysis to read each company’s business, judge which deserve deeper research as an owner, then investigate the selected companies and test price separately."
+  default_prompt: "Use $global-stock-value-analysis to research a listed stock's operations, incentives, and intrinsic value—or screen companies one by one as a prospective owner before testing price."
 
 policy:
   allow_implicit_invocation: true

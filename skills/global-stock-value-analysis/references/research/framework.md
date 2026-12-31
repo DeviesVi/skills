@@ -1,6 +1,6 @@
 # Value Investing Framework
 
-Use the parts relevant to the question and business. This is a set of analytical checks, not a requirement to calculate every metric or include every item in the answer. Use scoring only for ranking or screening where it helps the user.
+Use the parts relevant to the question and business. This is a set of analytical checks, not a requirement to calculate every metric or include every item in the answer. Use the optional scoring rubric only to compare already investigated businesses, never to decide which businesses to read or research.
 
 ## Research Checklist
 
@@ -50,9 +50,9 @@ Risk and red flags:
 
 ## Scoring Rubric
 
-Apply [discovery and omission checks](screening.md) before comparing researched candidates. A composite score can obscure an outstanding business at a demanding price. Preserve separate judgments and keep unexamined inputs unknown.
+Apply the [screening workflow](../screening/workflow.md) before comparing researched candidates. A composite score can obscure an outstanding business at a demanding price. Preserve separate judgments and keep unexamined inputs unknown.
 
-Use this optional 0-5 rubric only to compare already investigated businesses. Keep ownership and price conclusions visible separately. Do not use it to decide which businesses get researched. For explicit deep-value screens, rank by [shareholder recovery](shareholder-recovery.md#mixed-cases-and-screens), timing and downside, or sustainable shareholder cash yield for ongoing operations. Report unresolved claims separately. Keep governance and solvency checks.
+Use this optional 0-5 rubric only to compare already investigated businesses. Keep ownership and price conclusions visible separately. Do not use it to decide which businesses get researched. For explicit asset-recovery or deep-value screens (Track 2 in the [screening workflow](../screening/workflow.md)), compare candidates by [shareholder recovery](shareholder-recovery.md#mixed-cases-and-screens), timing and downside, or sustainable shareholder cash yield for ongoing operations. Report unresolved claims separately. Keep governance and solvency checks.
 
 | Category | Weight | What 5 means |
 | --- | ---: | --- |
@@ -77,7 +77,7 @@ Derive material forecast inputs from the researched operating model. Show the br
 
 When using a reverse valuation or sensitivity table, investigate whether its requirements can be achieved. Numerical plausibility is not a supported base case. Separate a temporary capital-spending trough or depreciation benefit from cash that can persist through replacement cycles. Use the [cash-flow and feasibility checks](operating-research.md#connect-operations-to-earnings-and-shareholder-cash) when ownership, asset renewal, or financing materially affects value.
 
-**Counterparty & cash-leakage check**: Before declaring a stock cheap or expensive, ask *who is on the other side of today's price and why* (e.g., institutional redemption/benchmark-hugging constraints vs. informed insiders or industry participants exiting structural decay). Where persistent agency costs exist (real SBC dilution, empire-building reinvestment, trapped/unreturned cash), reflect them explicitly in owner earnings, governance discount, or hurdle rate (compose with sibling [business-human-dynamics](../../business-human-dynamics/SKILL.md) when human/counterparty forces are a primary valuation driver).
+**Counterparty & cash-leakage check**: Before declaring a stock cheap or expensive, ask *who is on the other side of today's price and why* (e.g., institutional redemption/benchmark-hugging constraints vs. informed insiders or industry participants exiting structural decay). Where persistent agency costs exist (real SBC dilution, empire-building reinvestment, trapped/unreturned cash), reflect them explicitly in owner earnings, governance discount, or hurdle rate (compose with sibling [business-human-dynamics](../../../business-human-dynamics/SKILL.md) when human/counterparty forces are a primary valuation driver).
 
 Common methods:
 - DCF: best for companies with visible cash generation.

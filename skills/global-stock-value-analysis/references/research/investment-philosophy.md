@@ -33,7 +33,7 @@ Do not treat EBITDA or operating cash flow as owner earnings when maintenance ca
 
 ## Munger Gates
 
-Use inversion and human-dynamics reasoning before the final conclusion (load sibling [business-human-dynamics](../../business-human-dynamics/SKILL.md) when organizational, agency, or market-counterparty forces are material):
+Use inversion and human-dynamics reasoning before the final conclusion (load sibling [business-human-dynamics](../../../business-human-dynamics/SKILL.md) when organizational, agency, or market-counterparty forces are material):
 - What would make this investment fail permanently?
 - Who are the live actors inside and around the company (e.g., founder vs. compliance-minded CFO, parent vs. minority, sales vs. product, fund managers vs. fund investors), and where do their payoff functions or fears diverge?
 - When the tide goes out (downturn, margin pressure, tight credit), whose personal constraint snaps first—and what self-preserving move could hurt minority shareholders?

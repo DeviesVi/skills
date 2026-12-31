@@ -56,7 +56,7 @@
         "antigravity"
       ],
       "requires": [],
-      "summary": "Discover businesses across US, China A-share, HK and global markets, audit missed candidates and test operations, incentives and price independently."
+      "summary": "Two-module equity workflow across US, China A-share, HK and global markets: business-first stock screening and watchlist refresh, isolated from deep operating research, shareholder recovery, and intrinsic valuation."
     },
     {
       "name": "business-human-dynamics",
