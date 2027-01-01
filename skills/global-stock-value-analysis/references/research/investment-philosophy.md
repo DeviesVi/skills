@@ -73,6 +73,15 @@ Then test durability:
 - Is regulation strengthening or weakening the moat?
 - Is growth expanding the moat or stretching it?
 
+## High-Barrier Leaders With Explicit Structural Risk
+
+Some dominant franchises have genuine competitive moats yet do not fit a low-maintenance "close the market for 10 years" mold because they carry a clear structural overhang—such as heavy capital-expenditure arms races, fast technology transitions, policy or geopolitical constraints, pronounced industry cycles, concentrated buyers, or controlling-shareholder allocation risks.
+
+Rather than blindly discarding strong leaders or blurring them into light-capital core compounders, track them in a dedicated **Explicit-Risk Leaders** group with three mandatory safeguards:
+- **Name the structural risk alongside the moat**: State clearly what could break or drain owner earnings—never let brand stature or historical growth gloss over reinvestment intensity, customer concentration, or governance friction.
+- **Pre-commit to 3 falsifiable leading operating red flags**: Specify observable operating or filing signals (e.g., customer retention, capacity utilization, unit economics after incentives, maintenance-vs-expansion cash gap, related-party leakage) *before* a selloff arrives, so stressful decisions are anchored to evidence rather than price action.
+- **Separate panic mispricing from a falling knife**: Temporary demand pauses, input-cost spikes, or sentiment dislocations where core customer retention and unit economics remain intact warrant deeper operating diligence. Simultaneous deterioration across multiple red flags, permanent customer defection, sustained reinvestment outstripping owner cash, or minority-shareholder impairment signals structural thesis failure—pass instead of catching a falling knife.
+
 ## Secondary Lens: Asset-Backed And Finite-Life Cases
 
 Durable business ownership remains the default lens. Apply this secondary lens only when operating and financial evidence shows that realizable assets materially support the share price or that a structurally declining business can still recover meaningful cash over a finite life (see [shareholder recovery](shareholder-recovery.md)). Never use it to excuse buying an ordinary weak business merely because its headline multiple looks cheap.
@@ -84,7 +93,7 @@ When this lens applies, adjust the gates rather than skipping discipline:
 - **Time as the core inversion risk**: Unlike quality compounders where time works for the owner, asset-backed and finite-life cases face time erosion. Prolonged waiting, ongoing operating burn, or poor redeployment of proceeds can erase an initial bargain.
 - **Bounded ownership and "too hard"**: Treat the position as a finite recovery thesis with a clear realization or payout path rather than a forever holding, and still label it "too hard" when asset realizability, liabilities, or controlling-shareholder incentives cannot be verified.
 
-Keep internal category labels and nicknames (such as "cigar-butt") out of user-facing report titles and prose; state the economic recovery basis directly.
+Keep opaque internal slugs (such as `tier1_core`, `tier2_bench`, `tier2_risk_watch`) and valuation nicknames (such as "cigar-butt") out of titles, tables, watchlist labels, and prose; state the economic basis plainly.
 
 ## Output Additions
 

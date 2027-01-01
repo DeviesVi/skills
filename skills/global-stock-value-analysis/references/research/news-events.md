@@ -33,7 +33,7 @@ Classify each item:
 
 Use a default 30-90 day news window for current investment views. For earnings reactions, regulatory actions, credit stress, litigation, product launches, or price-sensitive events, check the last 1-7 days first, then widen the window only for context.
 
-When the user asks for "today", "latest", "刚刚", "现在", or an event reaction, include retrieval time and distinguish live/updated articles from older background pieces. Primary company and regulator updates override media summaries.
+When the user asks for "today", "latest", "just now", "right now", or an event reaction, include retrieval time and distinguish live/updated articles from older background pieces. Primary company and regulator updates override media summaries.
 
 ## News Triage Workflow
 

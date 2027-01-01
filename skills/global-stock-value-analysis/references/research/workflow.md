@@ -8,15 +8,15 @@ Infer the security, market, language, and research depth from the request. For a
 
 | Task | Default output | Load when needed |
 | --- | --- | --- |
-| Broad single-stock analysis / 分析X、怎么看X | Stock Note | [Operating research](operating-research.md), [report templates](report-template.md), relevant [framework](framework.md) checks |
-| Deep dive / 完整报告、深度分析 | Full Investment Memo | Operating research, report templates, framework, [investment philosophy](investment-philosophy.md), and sibling [business-human-dynamics](../../../business-human-dynamics/SKILL.md) when human/incentive/counterparty forces are material |
-| Operating due diligence / 经营调研、产线、客户、供应链、竞争优势 | Operating Research Memo or focused answer | Operating research and report templates |
-| Fair value or feasibility / 估值、值不值得买、能达到吗 | Valuation-Focused Note or focused answer | Framework valuation rules + operating research to test material forecast drivers |
-| Deep value / 烟蒂、破净、靠存量资产能否回本 | Focused recovery assessment | [Shareholder recovery](shareholder-recovery.md) and [operating cash checks](operating-research.md#connect-operations-to-earnings-and-shareholder-cash) |
-| Why a rating or valuation differs / 为什么给五星、研报估值分歧 | Reconcile the rating and test the disputed assumption | [Third-party ratings](market-data.md#third-party-ratings-and-valuation-reports) |
-| Company news, earnings, catalysts / 最近发生什么 | News-Aware Value Memo | Report templates and [news and events](news-events.md) |
-| Downside, accounting, governance / 风险、暴雷、治理 | Risk Review | Report templates, framework risk checks, and sibling `business-human-dynamics` for role/incentive/agency stress tests |
-| Peer comparison / 对比 | Comparison Output | Report templates, operating research, and comparable framework metrics |
+| Broad single-stock analysis | Stock Note | [Operating research](operating-research.md), [report templates](report-template.md), relevant [framework](framework.md) checks |
+| Deep dive / full investment memo | Full Investment Memo | Operating research, report templates, framework, [investment philosophy](investment-philosophy.md), and sibling [business-human-dynamics](../../../business-human-dynamics/SKILL.md) when human/incentive/counterparty forces are material |
+| Operating due diligence (products, capacity, customers, supply chain, moat) | Operating Research Memo or focused answer | Operating research and report templates |
+| Fair value or feasibility | Valuation-Focused Note or focused answer | Framework valuation rules + operating research to test material forecast drivers |
+| Asset-backed / finite-life shareholder recovery | Focused recovery assessment | [Shareholder recovery](shareholder-recovery.md) and [operating cash checks](operating-research.md#connect-operations-to-earnings-and-shareholder-cash) |
+| Why a rating or valuation differs | Reconcile the rating and test the disputed assumption | [Third-party ratings](market-data.md#third-party-ratings-and-valuation-reports) |
+| Company news, earnings, catalysts | News-Aware Value Memo | Report templates and [news and events](news-events.md) |
+| Downside, accounting, governance, risk review | Risk Review | Report templates, framework risk checks, and sibling `business-human-dynamics` for role/incentive/agency stress tests |
+| Peer comparison | Comparison Output | Report templates, operating research, and comparable framework metrics |
 | Focused follow-up, single metric, or explicit short answer | Direct answer | Only the reference needed for that question |
 
 - **When entering from a screening handoff**: Start by attacking the recorded **hardest claim to prove** and **strongest countercase** from the first-pass reading log before opening quotes or valuation models. Verify any flagged share-class/ADR rights gaps separately.

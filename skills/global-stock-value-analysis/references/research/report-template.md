@@ -5,7 +5,7 @@ Use these formats for substantive stock reports. Their coverage keeps the analys
 Rules:
 - Use the selected format's order by default, adapting emphasis to the **1-3 decisive crux variables** that actually govern the investment decision. Compress or omit low-signal sections rather than padding; the user's requested format always takes precedence. Localize headings to the answer's language.
 - Preserve material coverage; combine adjacent sections for a concise note rather than repeating facts. Keep the Full Investment Memo sections for a requested deep dive unless the user specifies another structure.
-- Mark material missing evidence as "未验证/暂无可靠数据" or its equivalent in the answer's language and explain how it limits the conclusion. Omit irrelevant metrics or explain why an expected metric is inapplicable; do not fill a report with empty sections.
+- Mark material missing evidence clearly as "Unverified / No reliable public data" and explain how it limits the conclusion. Omit irrelevant metrics or explain why an expected metric is inapplicable; do not fill a report with empty sections.
 - Keep facts, estimates, and judgment separated—and avoid polite "both-sides" hedging that obscures the actual call.
 - Cite material claims near the evidence and include dates for market data, financial periods, filings, and major news. A separate source list can supplement inline citations.
 - Use concise prose under each heading unless the user asks for a full report.

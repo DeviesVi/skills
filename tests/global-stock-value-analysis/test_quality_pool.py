@@ -98,7 +98,7 @@ class QualityPoolEvaluatorTests(unittest.TestCase):
         for mode in ("broad", "strict"):
             res = QP.evaluate_nonfin_series(rows, debt_ok=True, mode=mode)
             self.assertIsNotNone(res, mode)
-            self.assertEqual(res["cash_tier"], "轻资本FCF")
+            self.assertEqual(res["cash_tier"], "Light-Cap FCF")
             self.assertAlmostEqual(res["min_op_roa_pct"], 34.72)
             self.assertGreaterEqual(res["fcf_to_ni"], 0.80)
             self.assertFalse(res["neg_eq_flag"])
@@ -111,7 +111,7 @@ class QualityPoolEvaluatorTests(unittest.TestCase):
         self.assertIsNone(QP.evaluate_nonfin_series(rows, debt_ok=True, mode="strict"))
         res = QP.evaluate_nonfin_series(rows, debt_ok=True, mode="broad")
         self.assertIsNotNone(res)
-        self.assertIn(res["cash_tier"], ("轻资本FCF", "稳健再投资", "高再投资通道"))
+        self.assertIn(res["cash_tier"], ("Light-Cap FCF", "Steady Reinvestor", "High Reinvestment"))
 
         # Chronically mediocre business (5% Op/A, 7% ROE) still eliminated in broad mode
         mediocre = self._nonfin_rows(ni=50.0, op=50.0, ocf=55.0, capex=10.0, assets=1000.0, eq=700.0)
@@ -125,7 +125,7 @@ class QualityPoolEvaluatorTests(unittest.TestCase):
         for mode in ("broad", "strict"):
             res = QP.evaluate_nonfin_series(mcd_rows, debt_ok=True, mode=mode)
             self.assertIsNotNone(res, mode)
-            self.assertEqual(res["cash_tier"], "轻资本FCF")
+            self.assertEqual(res["cash_tier"], "Light-Cap FCF")
             self.assertEqual(res["avg_roe_pct"], "")
             self.assertTrue(res["neg_eq_flag"])
 
@@ -143,7 +143,7 @@ class QualityPoolEvaluatorTests(unittest.TestCase):
         )
         res_strict = QP.evaluate_nonfin_series(goog_rows, debt_ok=True, mode="strict")
         self.assertIsNotNone(res_strict)
-        self.assertEqual(res_strict["cash_tier"], "高再投资通道")
+        self.assertEqual(res_strict["cash_tier"], "High Reinvestment")
         res_broad = QP.evaluate_nonfin_series(goog_rows, debt_ok=True, mode="broad")
         self.assertIsNotNone(res_broad)
 

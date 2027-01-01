@@ -17,7 +17,7 @@ For a current investment view, capture the relevant items below. A narrow questi
 - recent news window used: normally 30-90 days, shorter for fast-moving events and longer for structural/regulatory issues
 - current operating evidence for the material forecast drivers, plus older project, contract, or guidance history needed to explain execution; do not restrict structural operating research to the news window
 
-If the user asks "now", "today", "latest", "recent", "还能买吗", "现在怎么看", or anything price-sensitive, verify current market data and recent announcements first. Do not rely on memorized prices, stale ratios, or old screenshots.
+If the user asks about "now", "today", "latest", "recent", whether a stock is currently buyable, or anything price-sensitive, verify current market data and recent announcements first. Do not rely on memorized prices, stale ratios, or old screenshots.
 
 ## Freshness Targets
 

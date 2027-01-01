@@ -192,9 +192,9 @@ def evaluate_nonfin_series(
         ocf_ni = tot_ocf / tot_ni
         fcf_ni = tot_fcf / tot_ni
         if fcf_ni >= 0.80:
-            cash_tier = "轻资本FCF"
+            cash_tier = "Light-Cap FCF"
         elif ocf_ni >= 1.00 and min_op_roa >= 12.0:
-            cash_tier = "高再投资通道"
+            cash_tier = "High Reinvestment"
         else:
             return None
     else:
@@ -226,11 +226,11 @@ def evaluate_nonfin_series(
         if ocf_ni < 0.70:
             return None
         if tot_fcf > 0 and fcf_ni >= 0.70:
-            cash_tier = "轻资本FCF"
+            cash_tier = "Light-Cap FCF"
         elif ocf_ni >= 0.90 and avg_op_roa >= 10.0 and (tot_fcf > 0 or (ocf_ni >= 1.00 and avg_op_roa >= 12.0)):
-            cash_tier = "高再投资通道"
+            cash_tier = "High Reinvestment"
         elif tot_fcf > 0 and fcf_ni >= 0.35:
-            cash_tier = "稳健再投资"
+            cash_tier = "Steady Reinvestor"
         else:
             return None
 
@@ -432,14 +432,14 @@ def screen_cn(
                         "issuer": f"CN-{org_code}",
                         "name": name,
                         "industry": ind,
-                        "cash_tier": "银行专属通道",
+                        "cash_tier": "Bank Channel",
                         "avg_op_roa_pct": res["avg_roa_pct"],
                         "min_op_roa_pct": res["min_roa_pct"],
                         "avg_roe_pct": res["avg_roe_pct"],
                         "ocf_to_ni": "",
                         "fcf_to_ni": "",
-                        "debt_burden": f"权益/资产 {eq_ratio:.1f}%",
-                        "notes": f"A股银行；BPS增至{res['bps_end']:.2f}(起{res['bps_start']:.2f})；初读核不良率/拨备覆盖/CET1/活期存款成本",
+                        "debt_burden": f"Equity/Assets {eq_ratio:.1f}%",
+                        "notes": f"CN Bank; BPS {res['bps_start']:.2f}->{res['bps_end']:.2f}; verify NPL/provision/CET1/deposit cost in Pass 1",
                     }
                 )
             continue
@@ -487,8 +487,8 @@ def screen_cn(
                 "avg_roe_pct": res["avg_roe_pct"],
                 "ocf_to_ni": res["ocf_to_ni"],
                 "fcf_to_ni": res["fcf_to_ni"],
-                "debt_burden": f"财费/营利 {fe_ratio*100:.1f}%",
-                "notes": f"A股{mkt}；行业：{ind}（{end_yr}总负债率{float(b_end.get('DEBT_ASSET_RATIO') or 0):.1f}%）",
+                "debt_burden": f"Finance Exp/OpInc {fe_ratio*100:.1f}%",
+                "notes": f"CN {mkt}; Industry: {ind} ({end_yr} Debt/Assets {float(b_end.get('DEBT_ASSET_RATIO') or 0):.1f}%)",
             }
         )
 
@@ -677,7 +677,7 @@ def screen_us(
         if not res:
             continue
         picked_ciks.add(cik)
-        note_extra = "；含负权益/无权益高回报放行" if res["neg_eq_flag"] else ""
+        note_extra = "; negative-equity high-ROA carve-out" if res["neg_eq_flag"] else ""
         survivors.append(
             {
                 "market": "US",
@@ -691,8 +691,8 @@ def screen_us(
                 "avg_roe_pct": res["avg_roe_pct"],
                 "ocf_to_ni": res["ocf_to_ni"],
                 "fcf_to_ni": res["fcf_to_ni"],
-                "debt_burden": f"长债/营利 {debt_to_op:.2f}x",
-                "notes": f"US {exch}；SEC XBRL CY{years[0]}-{years[-1]}{note_extra}",
+                "debt_burden": f"LT Debt/OpInc {debt_to_op:.2f}x",
+                "notes": f"US {exch}; SEC XBRL CY{years[0]}-{years[-1]}{note_extra}",
             }
         )
 
@@ -730,9 +730,9 @@ def screen_us(
                 continue
             bank_count += 1
             comp_note = (
-                f"BPS增至{res['bps_end']:.2f}(起{res['bps_start']:.2f})"
+                f"BPS {res['bps_start']:.2f}->{res['bps_end']:.2f}"
                 if res["used_bps"]
-                else "净资产增长(初读核股本稀释)"
+                else "Equity growth (verify share dilution in Pass 1)"
             )
             survivors.append(
                 {
@@ -741,14 +741,14 @@ def screen_us(
                     "issuer": f"SEC-CIK-{cik:010d}",
                     "name": name,
                     "industry": f"{exch}/Bank",
-                    "cash_tier": "银行专属通道",
+                    "cash_tier": "Bank Channel",
                     "avg_op_roa_pct": res["avg_roa_pct"],
                     "min_op_roa_pct": res["min_roa_pct"],
                     "avg_roe_pct": res["avg_roe_pct"],
                     "ocf_to_ni": "",
                     "fcf_to_ni": "",
-                    "debt_burden": f"权益/资产 {eq_ratio:.1f}%",
-                    "notes": f"US银行；{comp_note}；初读核CET1/不良率/拨备覆盖/存款成本",
+                    "debt_burden": f"Equity/Assets {eq_ratio:.1f}%",
+                    "notes": f"US Bank; {comp_note}; verify CET1/NPL/provision/deposit cost in Pass 1",
                 }
             )
 
@@ -872,14 +872,14 @@ def screen_hk(
                         "issuer": f"HK-{org_code}",
                         "name": name,
                         "industry": f"{r_end.get('CURRENCY') or 'HKD'}/Bank",
-                        "cash_tier": "银行专属通道",
+                        "cash_tier": "Bank Channel",
                         "avg_op_roa_pct": res["avg_roa_pct"],
                         "min_op_roa_pct": res["min_roa_pct"],
                         "avg_roe_pct": res["avg_roe_pct"],
                         "ocf_to_ni": "",
                         "fcf_to_ni": "",
-                        "debt_burden": f"权益/资产 {eq_ratio:.1f}%",
-                        "notes": f"HKEX主板银行；BPS增至{res['bps_end']:.2f}(起{res['bps_start']:.2f})；初读核不良率/拨备/CET1/A+H对应关系",
+                        "debt_burden": f"Equity/Assets {eq_ratio:.1f}%",
+                        "notes": f"HKEX Main Board Bank; BPS {res['bps_start']:.2f}->{res['bps_end']:.2f}; verify NPL/provision/CET1/A+H link in Pass 1",
                     }
                 )
             continue
@@ -943,14 +943,14 @@ def screen_hk(
                 "issuer": f"HK-{org_code}",
                 "name": name,
                 "industry": r_end.get("CURRENCY") or "HKD",
-                "cash_tier": "OCF口径(待核CapEx)",
+                "cash_tier": "OCF Basis (verify CapEx)",
                 "avg_op_roa_pct": round(avg_roa, 2),
                 "min_op_roa_pct": round(min_roa, 2),
                 "avg_roe_pct": round(avg_roe, 2),
                 "ocf_to_ni": round(ocf_ni, 2),
                 "fcf_to_ni": "",
-                "debt_burden": f"总负债率 {float(dar):.1f}%",
-                "notes": "HKEX主板（ROA底线自然过滤金融；OCF/净利近似，资本开支在初读年报核实）",
+                "debt_burden": f"Debt/Assets {float(dar):.1f}%",
+                "notes": "HKEX Main Board (ROA floor filters financials; OCF/NI proxy, verify CapEx in Pass 1 annual report)",
             }
         )
 

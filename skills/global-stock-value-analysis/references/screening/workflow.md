@@ -12,7 +12,7 @@ Every screening task belongs to one of **two tracks** based on the investment ob
 
 Decide how to construct the candidate pool (`universe.csv`) for this pass, and record the exact pool source, retrieval date, source self-reported date (if different), ordering, and **natural blind spots** in `scope.md`:
 
-- **Option A — Targeted Discovery (快找富矿, fastest path to high-quality leads)**: Narrow a broad market to roughly 10–40 high-probability issuers *without touching stock prices or valuation multiples*, then read every issuer in the pool blindly:
+- **Option A — Targeted Discovery (fastest path to high-quality leads)**: Narrow a broad market to roughly 10–40 high-probability issuers *without touching stock prices or valuation multiples*, then read every issuer in the pool blindly:
   1. **Multi-year operating quality pre-focus (price-free, high-recall junk filter)**: Filter strictly on multi-year operating results with **zero** share price, market cap, P/E, P/B, or dividend-yield inputs. **Core principle: pre-screening exists to remove obviously poor businesses first, not to render final verdicts.** Allowing a few mediocre or cyclical firms to slip into the candidate pool is completely acceptable because Pass 1 primary-filing reading will filter them out; over-tightening thresholds risks falsely dropping great businesses and shrinking the pool too far. Prefer **capital-structure-neutral guardrails** that tolerate a single outlier year (`4 of 5 years` + 5-year average/cumulative checks by default; use a strict every-single-year hurdle only when a smaller core pool is explicitly wanted):
      - *Debt service instead of total-liability ratio*: Use long-term debt / operating income (`≤ 4.5x` broad / `≤ 3.5x` strict) or net finance expense / operating profit (`≤ 15%` broad / `≤ 10%` strict) rather than capping total liabilities/assets, which mistakenly drops negative-working-capital and heavy-buyback compounders (e.g., Apple, Mastercard, Moody's, Home Depot).
      - *Asset-return floor + negative-equity carve-out*: Pair a forgiving asset-level floor (`5Y avg operating profit / assets ≥ 6%` with 4/5 years `≥ 5%` broad, or `≥ 8%` every year strict—blocks low-ROA financials without killing Costco, Midea's IPO-cash year, Tencent's single dip year, or goodwill-heavy acquirers) with `5Y avg ROE ≥ 12%` (4/5 `≥ 10%` broad; `≥ 15%` every year strict) **OR** `(equity ≤ 0 AND operating profit / assets ≥ 12%–15%)` (catches buyback-inverted equity like McDonald's while blocking distressed firms).
@@ -21,8 +21,8 @@ Decide how to construct the candidate pool (`universe.csv`) for this pass, and r
      - The optional stdlib helper `scripts/quality_pool.py` (see [reading log & tools](reading-log.md#price-free-operating-quality-pool-builder-scriptsquality_poolpy)) automates this CN/US/HK pre-focus with zero price fields (`--mode broad` by default, `--mode strict` optional). Always log exact mode, cutoffs, and remaining blind spots (early reinvestment phases, heavy M&A goodwill, 20-F IFRS filers, and cyclical-peak profitability) in `scope.md`.
   2. **Business-model prototype or value-chain mapping**: Start from a proven durable archetype (toll booths, mandatory testing/certification/compliance, high-switching-cost workflows, proprietary consumables, local monopolies) or one understood company, and pull its global direct competitors and bottleneck ecosystem suppliers.
   3. **High-density external or event leads**: Spin-offs, temporary industry dislocations, key customers/suppliers uncovered in filings, or respected long-term holdings. Disclose prior exposure honestly; someone else's ownership is a lead, never evidence.
-- **Option B — Full-Order Blind Slice (慢扫捡漏, systematic circle-of-competence expansion)**: Take a bounded, finishable structural slice of a dated official exchange or index roster (e.g., an index constituent list, exchange tier, industry cohort, or explicit contiguous code/alphabetical range) and read every issuer in exact source order with **zero pre-filtering** (no ratios, losses, keywords, vector similarity, scores, quotas, or random draws). Disclose source-order bias (e.g., ticker/IPO-date or alphabetical ordering) so unread segments are never mistaken for covered. This catches hidden businesses that quality pre-focuses miss.
-- **Overlay when refreshing an existing watchlist (含旧观察名单重筛)**: No separate workflow is needed—apply 3 extra checks on top of Track 1:
+- **Option B — Full-Order Blind Slice (systematic circle-of-competence expansion)**: Take a bounded, finishable structural slice of a dated official exchange or index roster (e.g., an index constituent list, exchange tier, industry cohort, or explicit contiguous code/alphabetical range) and read every issuer in exact source order with **zero pre-filtering** (no ratios, losses, keywords, vector similarity, scores, quotas, or random draws). Disclose source-order bias (e.g., ticker/IPO-date or alphabetical ordering) so unread segments are never mistaken for covered. This catches hidden businesses that quality pre-focuses miss.
+- **Overlay when refreshing an existing watchlist**: No separate workflow is needed—apply 3 extra checks on top of Track 1:
   1. Account for **every** prior issuer explicitly (including delistings, suspensions, ticker changes, and prior deferrals).
   2. Separate **operating changes since the prior date** from **price changes** (a price move alone never alters a business verdict).
   3. Hold prior favorites to the exact same primary-evidence bar as unfamiliar issuers.
@@ -34,9 +34,9 @@ Decide how to construct the candidate pool (`universe.csv`) for this pass, and r
 - **Zero automated verdicts**: Code/data tools may gather the declared roster, apply a user-requested *price-free* operating pre-focus (for Option A, with exact cutoffs and blind spots logged in `scope.md`), reconcile identities, fetch/display documents, and check the reading log. Never let scripts, keyword matches, vector similarity, scores, or quotas decide `deepen`/`pass`/`uncertain`/`special`, skip issuers inside the frozen pool, rank businesses, or replace reading primary filings.
 - **Clean listing mapping**: Keep every security on its own row (`security` with market prefix/suffix preserving leading zeros) mapped to a stable `issuer` ID. Read a multi-listed business **once** on its first appearance; record per-listing share-class/ADR rights gaps and uncertain identity flags in `universe.csv`'s `rights_notes` column rather than duplicating rows in the log or guessing merges.
 
-### Track 2: Asset & Cash Recovery Screening (烟蒂 / 有限期限回本副线)
+### Track 2: Asset & Cash Recovery Screening (Finite-Life / Asset-Backed Track)
 
-Use this track only when the user **explicitly** asks for an asset-backed / finite-life ("烟蒂") recovery screen or a specific numerical query/filter where comparing verifiable assets or remaining operating cash against common market cap is required to surface leads:
+Use this track only when the user **explicitly** asks for an asset-backed / finite-life recovery screen or a specific numerical query/filter where comparing verifiable assets or remaining operating cash against common market cap is required to surface leads:
 - Keep completely separate from Track 1's price-blind passes (separate folder/ledger; never mix into a paused Track 1 pass).
 - Record the exact universe, snapshot date, selection criteria, and coverage/data gaps.
 - Hand off leads directly to [shareholder recovery](../research/shareholder-recovery.md) for net-proceeds or remaining-cash modeling, minority-cash governance checks, and downside stress-testing. A low P/B or trailing cash yield is never a verdict by itself.
@@ -78,20 +78,40 @@ The agent writes every judgment before touching the next issuer. Use an ordered 
 
 | Decision | Criteria and consequence |
 | --- | --- |
-| 深入 · `deepen` | Primary evidence suggests the issuer can keep customers and leave surplus for owners. Name the **single hardest claim** to test next. |
-| 暂放 · `pass` | A concrete structural obstacle makes long-term ownership unattractive. Name what would have to change. A weak quarter alone is insufficient. |
-| 待证 · `uncertain` | The business is partly understood, but one decisive claim remains unverified, outside circle of competence, or primary filings contain conflicting/ambiguous figures (retain both locators rather than marking `missing`). Name the exact missing or conflicting fact. |
-| 缺资料 · `missing` | Primary materials remain inaccessible after trying alternate official channels, or are contradictory on entity identity/unrelated to the issuer. Record the attempted sources, blocker, and concrete next source. Keep separate from completed readings; leave unsupported evidence fields empty. |
-| 专项 · `special` | A separate, identifiable asset recovery, liquidation, finite right, or corporate event warrants attention. Name the mechanism, beneficiary, and realization obstacle. Keep out of the durable-business list. |
+| `deepen` | Primary evidence suggests the issuer can keep customers and leave surplus for owners. Name the **single hardest claim** to test next. |
+| `pass` | A concrete structural obstacle makes long-term ownership unattractive. Name what would have to change. A weak quarter alone is insufficient. |
+| `uncertain` | The business is partly understood, but one decisive claim remains unverified, outside circle of competence, or primary filings contain conflicting/ambiguous figures (retain both locators rather than marking `missing`). Name the exact missing or conflicting fact. |
+| `missing` | Primary materials remain inaccessible after trying alternate official channels, or are contradictory on entity identity/unrelated to the issuer. Record the attempted sources, blocker, and concrete next source. Keep separate from completed readings; leave unsupported evidence fields empty. |
+| `special` | A separate, identifiable asset recovery, liquidation, finite right, or corporate event warrants attention. Name the mechanism, beneficiary, and realization obstacle. Keep out of the durable-business list. |
 
-## Step 3: Freeze, Reconcile, and Hand Off to Research
+## Step 3: Freeze, Reconcile, Curate Watchlist (Optional), and Hand Off to Research
 
 - **Freeze before deep work**: Save dated first-pass decisions, sources, and gaps for the declared pool before opening old rankings, current prices, or deep research. If paused or interrupted, save the exact checkpoint and stop; explaining the method or maintaining files does **not** resume a paused pass. Honor an explicit user request to investigate a named company or a completed subset earlier without altering the remaining traversal position.
 - **Compare & reconcile without numerical ranking**: Compare written cases on the same ownership questions and highlight the most consequential differences. Reconcile prior notes, delistings, changed listings, omissions, and surprising exclusions—always preserving the original judgment and appending the dated evidence behind any revision. A prior favorite must meet the same standard as any newcomer.
+
+### Optional Pass 1.5: Price-Blind Watchlist Curation
+
+When a completed Pass 1 leaves too many `deepen` issuers for immediate single-stock deep dives—or when the user asks to distill a long-term operating watchlist before evaluating prices—add a **price-blind** curation pass using the owner-quality lens in [investment philosophy](../research/investment-philosophy.md) (still zero share prices, multiples, charts, or valuation files):
+
+- **Re-verify from primary filings, not summaries alone**: Review every `deepen` issuer in the frozen pool (deduplicating cross-listed entities while preserving sibling listing codes and share-class/ADR rights notes). For high-conviction or disputed names, verify latest annual and interim primary filings directly before placing them; on large pools, combining specialist passes with an independent red-team challenge helps surface overlooked leaders and strip out brand bias.
+- **Separate active tracking into three readable tiers** (use clear, self-explanatory labels across prose, tables, and watchlist CSVs—avoid opaque code-like slugs such as `tier1_core`, `tier2_bench`, `tier2_risk_watch`, or `excluded_*`):
+  1. **Core Watchlist**: Understandable, repeatable customer demand, durable moat, reliable owner-earnings conversion after sustaining reinvestment, and acceptable capital/governance discipline—businesses you would be comfortable owning if the market closed for years. Top priority for Pass 2 operating verification.
+  2. **Candidate Watchlist**: Credible retention or franchise strength, but one concrete unresolved proof (e.g., post-incentive margins, debt-funded buybacks, channel inventory, or M&A discipline) blocks Core status. Record the exact falsifiable evidence needed to promote or drop it.
+  3. **Explicit-Risk Leaders**: High-barrier industry leaders carrying an explicit structural overhang—heavy CapEx arms races, technology transitions, policy/geopolitical restrictions, cyclical swings, customer concentration, or control/governance constraints. Do **not** blindly discard strong franchises for having visible risk, and **never** mix them into light-capital Core Watchlist compounders. Every entry must explicitly record:
+     - the moat and **specific structural risk**,
+     - **3 falsifiable leading operating red flags** observable in periodic filings or operations before headline earnings break, and
+     - the **operating boundary separating panic mispricing from thesis failure ("falling knife")**—market panic only triggers a fresh operating check; simultaneous deterioration across multiple red flags, permanent customer defection, sustained reinvestment outstripping owner cash, or minority-cash impairment disqualifies dip-buying.
+- **Keep outside the three active tiers**:
+  - **Deferred**: Businesses leaving active tracking, labeled plainly by the single primary gate that failed (e.g., `Deferred: Fragile Moat`, `Deferred: Concentration or Policy`, `Deferred: Cyclical or Heavy CapEx`, `Deferred: Governance or Capital`, `Deferred: Outside Circle`) plus the concrete operating evidence that would reopen them.
+  - **Special Situations**: Keep `special` finite-life, asset-recovery, or corporate-event cases in a separate appendix with event/expiration checkpoints—never blend them into the durable-business tiers.
+- **Watchlist governance**: Mark all curated entries `Pending Deep Dive` until they pass Pass 2 operating diligence; a price drop alone never promotes a company across tiers—only verified operating, capital-allocation, or governance evidence does. Preserve historical snapshots and record dated revision reasons.
+
+### Handoff Contract to Research
+
 - **Handoff contract to the Research submodule**: For each advancing issuer, pass forward:
   1. The written business thesis and primary locator(s),
   2. The **hardest claim to falsify** (the first hypothesis for [operating research](../research/operating-research.md)),
-  3. The strongest countercase, and
+  3. The strongest countercase (plus the explicit structural risk, 3 leading red flags, and panic-vs-thesis-failure boundary for Explicit-Risk Leaders), and
   4. Any unresolved share-class rights or disclosure gaps.
 - Once handed off to [research workflow](../research/workflow.md), attack the hardest claim first using company and independent customer/competitor/supplier/regulator evidence (plus sibling [business-human-dynamics](../../../business-human-dynamics/SKILL.md) when incentives or governance are decisive). Estimate sustainable owner earnings—or [shareholder recovery](../research/shareholder-recovery.md) for `special` cases—and **only then** open current [market data](../research/market-data.md) to test implied expectations and downside. Keep great but expensive businesses visible on the watchlist.
 
